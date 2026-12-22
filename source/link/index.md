@@ -7,6 +7,6 @@ type: "link"
 ``` yml
 - name: Ethereal
   link: https://ethereal.ac.cn/
-  avatar: https://tuchuang.voooe.cn/images/2025/01/06/jojo.jpg
+  avatar: https://tuchuang.voooe.cn/images/2025/12/20/jojo.jpg
   descr: 今天做点什么好呢
 ```

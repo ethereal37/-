@@ -3,7 +3,7 @@ title: markdown语法
 date: 2025-02-17 18:23:00
 tags: Markdown
 top_img: transparent
-cover: https://tuchuang.voooe.cn/images/2025/03/03/35.jpg
+cover: https://tuchuang.voooe.cn/images/2025/11/17/35.jpg
 copyright_info: 此文章版权归Ethereal所有，如有转载，请注明来自原作者
 categories:
   - 技术
@@ -91,5 +91,181 @@ A*cat*meow
 Italicized text is the *cat's meow*.  
 Italicized text is the _cat's meow_.  
 A*cat*meow
+
+# Markdown语法引用
+这个就是把一句话给重点突出。
+
+```Markdown
+> Dorothy followed her through many of the beautiful rooms in her castle.
+```
+预览效果:
+> Dorothy followed her through many of the beautiful rooms in her castle.
+
+## 多个段落的块引用
+顾名思义就是多个段落重点突出。
+
+```Markdown
+> Dorothy followed her through many of the beautiful rooms in her castle.
+>
+> The Witch bade her clean the pots and kettles and sweep the floor and keep the fire fed with wood.
+```
+效果预览:
+> Dorothy followed her through many of the beautiful rooms in her castle.
+>
+> The Witch bade her clean the pots and kettles and sweep the floor and keep the fire fed with wood.
+
+## 嵌套引用
+```Markdown
+> Dorothy followed her through many of the beautiful rooms in her castle.
+>
+>> The Witch bade her clean the pots and kettles and sweep the floor and keep the fire fed with wood.
+```
+效果预览:
+> Dorothy followed her through many of the beautiful rooms in her castle.
+>
+>> The Witch bade her clean the pots and kettles and sweep the floor and keep the fire fed with wood.
+
+## 带有其他元素的引用
+
+```Markdown
+> # # # # The quarterly results look great!
+>
+> - Revenue was off the chart.
+> - Profits were higher than ever.
+>
+>  *Everything* is going according to **plan**.
+```
+效果预览:
+> #### The quarterly results look great!
+>
+> - Revenue was off the chart.
+> - Profits were higher than ever.
+>
+>  *Everything* is going according to **plan**.
+
+# Markdown 列表语法
+可以将多个条目组织成有序或无序列表。
+## 有序列表
+看他官方文档很谜语人，咱们这里直接上代码和示例。
+```Markdown
+1. First item 
+2. Second item
+3. Third item
+4. Fourth item
+```
+效果预览:
+1. First item 
+2. Second item
+3. Third item
+4. Fourth item  
+  
+### 就算都是1，也会自动排号:
+```Markdown
+1. First item
+1. Second item
+1. Third item
+1. Fourth item
+```
+效果预览:
+1. First item
+1. Second item
+1. Third item
+1. Fourth item
+
+
+### 顺序乱的，也会排列好。
+```Markdown
+1. First item
+8. Second item
+3. Third item
+5. Fourth item
+```
+效果预览:
+1. First item
+8. Second item
+3. Third item
+5. Fourth item
+
+### 当然也支持子列表（嵌套列表）,代码如下:
+```Markdown
+1. First item
+2. Second item
+3. Third item
+    1. Indented item
+    2. Indented item
+4. Fourth item
+```
+效果预览:
+1. First item
+2. Second item
+3. Third item
+    1. Indented item
+    2. Indented item
+4. Fourth item
+
+## 无序列表
+若要用无序列表，就直接每个列表项前加星号(*),加号(+),破折号(-).  
+
+### 带破折号的无序列表
+```
+- First item
+- Second item
+- Third item
+- Fourth item
+```
+效果预览:
+- First item
+- Second item
+- Third item
+- Fourth item
+
+
+### 带星号的无序列表
+```
+* First item
+* Second item
+* Third item
+* Fourth item
+```
+效果预览:
+* First item
+* Second item
+* Third item
+* Fourth item
+
+
+### 带加号的无序列表
+```
++ First item
++ Second item
++ Third item
++ Fourth item
+```
+效果预览:
++ First item
++ Second item
++ Third item
++ Fourth item
+
+
+### 创建嵌套列表，代码如下
+```
+- First item
+- Second item
+- Third item
+    - Indented item
+    - Indented item
+- Fourth item
+```
+效果预览:
+- First item
+- Second item
+- Third item
+    - Indented item
+    - Indented item
+- Fourth item
+
+## 在列表中嵌套其他元素
+
 
 {% note info modern %}未完待续{% endnote %}

@@ -56,13 +56,33 @@
       link: https://www.limulu.moe/
       avatar: https://r2.limulu.moe/2025/01/homelogo.png
       descer: 一个简洁美观人性化的ACG资源站
-    - name: 呆鱼
-      link: https://daiyu.fun/
-      avatar: https://daiyu.fun/img/avatar.png
-      descr: Hello World！
-      screenshot: https://daiyu.fun/img/screenshot.png
+    - name: yiiko
+      link: https://blog.yik.at/
+      avatar: https://blog.yik.at/static/img/avatar.png
+      descr: 梦想成为庄稼地里的读书人.....
+      screenshot: https://blog.yik.at/static/img/screenshot.png
+      rss: https://blog.yik.at/atom.xml
+      sitemap: https://blog.yik.at/sitemap.xml
     - name: Mo的记事簿
       link: https://blog.xiowo.net/
       avatar: https://blog.xiowo.net/img/avatar.png
       descr: 万年鸽王，哈哈OvO
       siteshot: https://bu.dusays.com/2024/11/09/672f779669ef8.jpg
+    - name: Tagtax’s house
+      link: https://www.tagtax.cn/
+      avatar: https://bu.dusays.com/2025/01/30/679b447aed9c9.jpg
+      descr: esh!
+    - name: 阮一峰的网络日志
+      link: https://www.ruanyifeng.com/blog/
+      avatar: https://www.ruanyifeng.com/blog/images/person2.jpg
+      descr: 这里记录每周值得分享的科技内容，周五发布。
+    - name: LEOBLOG
+      link: https://leoblog.cc/
+      avatar: https://bu.dusays.com/2025/05/30/6838a5699eec2.png
+      descr: 玻璃晴朗，橘子辉煌~✨
+      siteshot: https://bu.dusays.com/2025/05/30/6838a3fb1c40f.png
+    - name: Pupper
+      link: https://pupper.cn
+      avatar: https://img.pupper.cn/img/202307151348675.png
+      descr: 记录学习、生活中的点点滴滴~
+      siteshot: https://img.pupper.cn/img/202307181549343.png

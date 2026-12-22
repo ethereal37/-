@@ -6,7 +6,7 @@ tags:
     - Hexo
     - 随机图api
 top_img: transparent
-cover: https://tuchuang.voooe.cn/images/2025/03/03/15.webp
+cover: https://tuchuang.voooe.cn/images/2025/11/17/15.webp
 categories:
   - 技术
   - Hexo

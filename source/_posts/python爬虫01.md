@@ -3,7 +3,7 @@ title: Python爬虫(一)
 date: 2025-01-08 17:06:00
 tags: 编程
 top_img: transparent
-cover: https://tuchuang.voooe.cn/images/2025/03/03/11.webp
+cover: https://tuchuang.voooe.cn/images/2025/11/17/11.webp
 copyright_info: 此文章版权归Ethereal所有，如有转载，请注明来自原作者
 categories:
   - 编程
