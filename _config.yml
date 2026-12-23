@@ -163,7 +163,7 @@ bangumi: # 追番设置
 
 # hexo-oh-my-live2d 配置
 OhMyLive2d:
-  enable: true
+  enable: false
   CDN: https://unpkg.com/oh-my-live2d
   option:
     dockedPosition: 'right' # 模型停靠位置 默认值: 'right' 可选值: 'left' | 'right'

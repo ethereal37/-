@@ -117,7 +117,7 @@ error_img:
 
 # A simple 404 page
 error_404:
-  enable: false
+  enable: true
   subtitle: 'Page Not Found'
   background: /img/error-page.png
 
@@ -251,15 +251,15 @@ post_pagination: 2
 
 # Displays outdated notice for a post
 noticeOutdate:
-  enable: 
+  enable: true
   # Style: simple / flat
   style: flat
   # When will it be shown
   limit_day: 365
   # Position: top / bottom
   position: top
-  message_prev: It has been
-  message_next: days since the last update, the content of the article may be outdated.
+  message_prev: 本文距离上次更新已过去
+  message_next: 天，文中内容可能已过时，请留意时效性。
 
 # --------------------------------------
 # Footer Settings
@@ -1013,7 +1013,7 @@ pangu:
 # Lazyload
 # https://github.com/verlok/vanilla-lazyload
 lazyload:
-  enable: false
+  enable: true
   # Specify the field to use lazyload (site or post)
   field: site
   placeholder:
