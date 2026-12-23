@@ -535,3 +535,9 @@ code,
 .highlight {
   font-family: consolas, Menlo, "PingFang SC", "Microsoft YaHei", monospace;
 }
+
+/* 樱花画布置于背景之上、卡片之下，不遮挡文字和按钮 */
+#canvas_sakura {
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
