@@ -4,9 +4,9 @@
     width: 16px;
     height: 16px;
     /* 这里改变跟随的底色 */
-    background: rgb(0, 0, 0);
+    background: rgb(94, 166, 229);
     border-radius: 8px;
-    opacity: 0.25;
+    opacity: 0.35;
     z-index: 10086;
     pointer-events: none;
     transition: 0.2s ease-in-out;
@@ -197,20 +197,20 @@ div#archive {
 
 /* 阅读模式 */
 .read-mode #aside-content .card-widget {
-  background: rgba(158, 204, 171, 0.5) !important;
+  background: #f6f4ef !important;
 }
 .read-mode div#post {
-  background: rgba(158, 204, 171, 0.5) !important;
+  background: #f6f4ef !important;
 }
 
 /* 夜间模式下的阅读模式 */
 [data-theme="dark"] .read-mode #aside-content .card-widget {
-  background: rgba(25, 25, 25, 0.9) !important;
-  color: #ffffff;
+  background: #1b1d20 !important;
+  color: #e6e8eb;
 }
 [data-theme="dark"] .read-mode div#post {
-  background: rgba(25, 25, 25, 0.9) !important;
-  color: #ffffff;
+  background: #1b1d20 !important;
+  color: #e6e8eb;
 }
 
 :root {
@@ -523,5 +523,11 @@ div#archive {
 
 body,
 .gitcalendar {
-  font-family: tzy !important;
+  font-family: tzy, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+pre,
+code,
+.highlight {
+  font-family: consolas, Menlo, "PingFang SC", "Microsoft YaHei", monospace;
 }
