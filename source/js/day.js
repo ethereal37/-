@@ -105,20 +105,20 @@ if (m == 12 && dd == 25) {//圣诞节
 
 //传统节日部分
 
-if ((y == 2023 && m == 4 && dd == 5) || (y == 2024 && m == 4 && dd == 4) || (y == 2025 && m == 4 && dd == 4)) {//清明节
+var lunar = calendarFormatter.solar2lunar();
+
+if (lunar && lunar["Term"] === "清明") {//清明节（由 lunar.js 动态计算，支持至 2100 年）
     if (sessionStorage.getItem("isPopupWindow") != "1") {
         Swal.fire("清明时节雨纷纷,一束鲜花祭故人💐");
         sessionStorage.setItem("isPopupWindow", "1");
     }
 }
-if ((y == 2023 && m == 12 && dd == 22) || (y == 2024 && m == 12 && dd == 21) || (y == 2025 && m == 12 && dd == 21)) {//冬至
+if (lunar && lunar["Term"] === "冬至") {//冬至（由 lunar.js 动态计算，支持至 2100 年）
     if (sessionStorage.getItem("isPopupWindow") != "1") {
         Swal.fire("冬至快乐\n快吃上一碗热热的汤圆和饺子吧🧆");
         sessionStorage.setItem("isPopupWindow", "1");
     }
 }
-
-var lunar = calendarFormatter.solar2lunar();
 
 //农历采用汉字计算，防止出现闰月导致问题
 
@@ -161,14 +161,6 @@ if ((lunar["IMonthCn"] == "九月" && lunar["IDayCn"] == "初九")) {
     //重阳节
     if (sessionStorage.getItem("isPopupWindow") != "1") {
         Swal.fire("重阳节快乐\n独在异乡为异客，每逢佳节倍思亲");
-        sessionStorage.setItem("isPopupWindow", "1");
-    }
-}
-
-// 切换主题提醒
-if (y == 2025 && m == 12 && (dd >= 18 && dd <= 20)) {
-    if (sessionStorage.getItem("isPopupWindow") != "1") {
-        Swal.fire("网站换成冬日限定主题啦⛄");
         sessionStorage.setItem("isPopupWindow", "1");
     }
 }
