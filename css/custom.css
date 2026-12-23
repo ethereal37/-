@@ -475,35 +475,34 @@ div#archive {
 
 #site-runtime {
   font-size: 14px;
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.85);
   text-align: center;
   margin-top: 10px;
 }
 
 #site-runtime strong {
-  color: #f39c12;
+  color: #8cc5f5;
 }
 
 #voyager-distance {
   font-size: 14px;
-  color: #333;
+  color: rgba(255, 255, 255, 0.85);
   text-align: center;
   margin-top: 20px;
 }
 
 #voyager-distance strong {
-  color: #e74c3c;
+  color: #8cc5f5;
 }
 #workboard {
-  font-family: 'Roboto', Arial, sans-serif; /* 设置字体 */
-  font-size: 16px; /* 字号 */
+  font-size: 15px; /* 字号 */
   font-weight: 400; /* 正常字重 */
-  color: #ffffff; /* 文字颜色 */
+  color: rgba(255, 255, 255, 0.85); /* 文字颜色 */
   text-align: center; /* 居中对齐 */
   margin-top: 20px; /* 上边距 */
 }
 #workboard strong {
-  color: #e74c3c;
+  color: #8cc5f5;
   font-weight: 700;
 }
 #workboard img {
@@ -511,7 +510,7 @@ div#archive {
   margin-bottom: 10px;
 }
 #workboard .fas {
-  color: #f39c12;
+  color: #8cc5f5;
 }
 @font-face {
   font-family: 'tzy';
