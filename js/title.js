@@ -8,19 +8,9 @@ function debounce(fn, time) {
 // 复制提醒
 document.addEventListener("copy", function () {
   debounce(function () {
-      new Vue({
-          data: function () {
-              this.$notify({
-                  title: "哎嘿！恭喜你达成程序员最终成就🎊",
-                  message: "会用ctrl+c,ctrl+v走遍天下都不怕💻",
-                  position: 'top-left',
-                  offset: 50,
-                  showClose: true,
-                  type: "success",
-                  duration: 5000
-              });
-          }
-      })
+    if (typeof btf !== 'undefined' && btf.snackbarShow) {
+      btf.snackbarShow("哎嘿！恭喜你达成程序员最终成就🎊 会用 ctrl+c, ctrl+v 走遍天下都不怕💻");
+    }
   }, 300);
 })
 

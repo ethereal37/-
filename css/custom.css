@@ -229,7 +229,7 @@ div#archive {
 #fps {
   position: fixed;
   /* 指定位置 */
-  left: 1520px;
+  right: 20px;
   bottom: 1px;
   z-index: 1919810;
 }
@@ -307,9 +307,6 @@ div#archive {
     text-shadow: #f1a247 0 0 15px;
   }
   50% {
-    text-shadow: #f1ee47 0 0 15px;
-  }
-  50% {
     text-shadow: #b347f1 0 0 15px;
   }
   62.5% {
@@ -340,9 +337,6 @@ div#archive {
     text-shadow: #f1a247 0 0 10px;
   }
   50% {
-    text-shadow: #f1ee47 0 0 10px;
-  }
-  50% {
     text-shadow: #b347f1 0 0 10px;
   }
   62.5% {
@@ -370,10 +364,7 @@ div#archive {
     text-shadow: #f14747 0 0 5px;
   }
   37.5% {
-    text-shadow: #f1a247 0 0 15px;
-  }
-  50% {
-    text-shadow: #f1ee47 0 0 5px;
+    text-shadow: #f1a247 0 0 5px;
   }
   50% {
     text-shadow: #b347f1 0 0 5px;
@@ -392,31 +383,6 @@ div#archive {
   }
 }
 
-/* 夜间模式页脚页头遮罩透明 */
-[data-theme="dark"] #footer::before {
-  background: transparent !important;
-}
-[data-theme="dark"] #page-header::before {
-  background: transparent !important;
-}
-
-/* 阅读模式 */
-.read-mode #aside-content .card-widget {
-  background: rgba(158, 204, 171, 0.5) !important;
-}
-.read-mode div#post {
-  background: rgba(158, 204, 171, 0.5) !important;
-}
-
-/* 夜间模式下的阅读模式 */
-[data-theme="dark"] .read-mode #aside-content .card-widget {
-  background: rgba(25, 25, 25, 0.9) !important;
-  color: #ffffff;
-}
-[data-theme="dark"] .read-mode div#post {
-  background: rgba(25, 25, 25, 0.9) !important;
-  color: #ffffff;
-}
 /* tzy页脚样式 */
 #ft {
   max-width: 1200px;
