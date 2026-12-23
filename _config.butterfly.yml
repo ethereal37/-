@@ -230,7 +230,7 @@ reward:
 # Post edit
 # Easily browse and edit blog source code online.
 post_edit:
-  enable: true
+  enable: false
   # url: https://github.com/user-name/repo-name/edit/branch-name/subdirectory-name/
   # For example: https://github.com/jerryc127/butterfly.js.org/edit/main/source/
   url:
@@ -298,7 +298,7 @@ aside:
       link: https://github.com/ethereal37
   card_announcement:
     enable: true
-    content:  <center>主域名：<br><a href="https://ethereal.ac.cn"><b><font color="#5ea6e5">https://ethereal.ac.cn</font></b></a><br><a href="https://www.ethereal.ac.cn"><b><font color="#5ea6e5">www.ethereal.ac.cn</font></b></a><br>最近搭建了github+vervel的随机图api,反正都是自己喜欢的图片(白天加载会很卡，晚上就好了)。  #用来设置头像下面的字
+    content: '<center>主域名：<br><a href="https://ethereal.ac.cn"><b><font color="#5ea6e5">https://ethereal.ac.cn</font></b></a><br><a href="https://www.ethereal.ac.cn"><b><font color="#5ea6e5">www.ethereal.ac.cn</font></b></a><br>最近搭建了 GitHub + Vercel 的随机图 API，反正都是自己喜欢的图片（白天加载会比较卡，晚上就好了）。</center>'
   card_recent_post:
     enable: true
     # If set 0 will show all
@@ -1053,22 +1053,20 @@ inject:
     - <link rel="stylesheet" href="https://cdn1.tianli0.top/npm/element-ui@2.15.6/packages/theme-chalk/lib/index.css"> # 引入组件库(f12)
     - <link rel="stylesheet" href="/css/cat.css">
     - <link rel="stylesheet" href="/css/progress_bar.css" media="defer" onload="this.media='all'">
-    - <link rel="stylesheet" href="/css/custom.css" media="defer" onload="this.media='all'">
-    - <span id="fps"></span> # 帧率检测
     - <link rel="stylesheet" href="/css/custom.css">
   bottom:
   # 樱花飘落效果
     - <script async src="https://npm.elemecdn.com/tzy-blog/lib/js/other/sakura.js"></script>
     - <script src="https://cdn.staticfile.org/jquery/3.6.3/jquery.min.js"></script> # jQuery
     # - <script async data-pjax src="/js/txmap.js"></script> # 腾讯位置API
+    - <span id="fps"></span> # 帧率检测
     - <script async src="/js/fps.js"></script> # 帧率检测
     - <div class="aplayer no-destroy" data-id="13093634761" data-server="netease" data-type="playlist" data-fixed="true" data-mini="true" data-listFolded="false" data-order="random" data-lrctype="1" data-preload="none" data-autoplay="true" muted></div>
     - <script defer type="text/javascript" src="https://cdn1.tianli0.top/npm/sweetalert2@8.19.0/dist/sweetalert2.all.js"></script> # 节日弹窗依赖
     - <script defer src="/js/lunar.js"></script> # 农历计算
     - <script defer src="/js/day.js"></script> # 节日弹窗
-    - <script async src="https://cdn1.tianli0.top/npm/vue@2.6.14/dist/vue.min.js"></script> # 引入VUE(f12)
-    - <script async src="https://cdn1.tianli0.top/npm/element-ui@2.15.6/lib/index.js"></script> # 引入ElementUI(f12)
-    - <script defer src="https://npm.elemecdn.com/jquery@latest/dist/jquery.min.js"></script>
+    - <script defer src="https://cdn1.tianli0.top/npm/vue@2.6.14/dist/vue.min.js"></script> # 引入VUE(f12)
+    - <script defer src="https://cdn1.tianli0.top/npm/element-ui@2.15.6/lib/index.js"></script> # 引入ElementUI(f12)
     - <script defer data-pjax src="/js/cat.js"></script>
     - <script async src="//npm.elemecdn.com/pace-js@1.2.4/pace.min.js"></script>
     - <script defer src="/js/cursor.js"></script> # 鼠标特效
@@ -1116,64 +1114,5 @@ envelope_comment:
 # see https://artitalk.js.org/
 artitalk:
   appId: 
-  appKey: 
-option:
+  appKey:
   lang: zh
-
-  option:
-    # abcjs_basic_js:
-    # activate_power_mode:
-    # algolia_js:
-    # algolia_search:
-    # aplayer_css:
-    # aplayer_js:
-    # artalk_css:
-    # artalk_js:
-    # blueimp_md5:
-    # busuanzi:
-    # canvas_fluttering_ribbon:
-    # canvas_nest:
-    # canvas_ribbon:
-    # chartjs:
-    # click_heart:
-    # clickShowText:
-    # disqusjs:
-    # disqusjs_css:
-    # docsearch_css:
-    # docsearch_js:
-    # egjs_infinitegrid:
-    # fancybox:
-    # fancybox_css:
-    # fireworks:
-    # fontawesome:
-    # gitalk:
-    # gitalk_css:
-    # giscus:
-    # instantpage:
-    # instantsearch:
-    # katex:
-    # katex_copytex:
-    # lazyload:
-    # local_search:
-    # main:
-    # main_css:
-    # mathjax:
-    # medium_zoom:
-    # mermaid:
-    # meting_js:
-    # pangu:
-    # prismjs_autoloader:
-    # prismjs_js:
-    # prismjs_lineNumber_js:
-    # pjax:
-    # sharejs:
-    # sharejs_css:
-    # snackbar:
-    # snackbar_css:
-    # translate:
-    # twikoo:
-    # typed:
-    # utils:
-    # valine:
-    # waline_css:
-    # waline_js:
