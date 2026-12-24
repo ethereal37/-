@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Twikoo 升级 2.0 并接入 Cloudflare Turnstile 人机验证防垃圾评论 | Ethereal</title><meta name="author" content="Ethereal"><meta name="copyright" content="Ethereal"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="记录 Hexo Butterfly 博客把 Twikoo 评论系统升级到 2.0.20，并接入 Cloudflare Turnstile 人机验证拦截垃圾广告和英文机器人评论的完整过程。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Twikoo 升级 2.0 并接入 Cloudflare Turnstile 人机验证防垃圾评论">
+<meta property="og:url" content="https://ethereal.ac.cn/2026/12/24/twikoo-turnstile/index.html">
+<meta property="og:site_name" content="Ethereal">
+<meta property="og:description" content="记录 Hexo Butterfly 博客把 Twikoo 评论系统升级到 2.0.20，并接入 Cloudflare Turnstile 人机验证拦截垃圾广告和英文机器人评论的完整过程。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://ethereal.ac.cn/img/jojo.jpeg">
+<meta property="article:published_time" content="2026-12-24T15:41:46.000Z">
+<meta property="article:modified_time" content="2026-12-24T15:46:36.647Z">
+<meta property="article:author" content="Ethereal">
+<meta property="article:tag" content="Hexo">
+<meta property="article:tag" content="Butterfly">
+<meta property="article:tag" content="Twikoo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://ethereal.ac.cn/img/jojo.jpeg"><link rel="shortcut icon" href="https://tuchuang.voooe.cn/images/2025/11/17/logo.jpg"><link rel="canonical" href="https://ethereal.ac.cn/2026/12/24/twikoo-turnstile/index.html"><link rel="preconnect" href="//cdnjs.cloudflare.com"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><meta name="google-site-verification" content="ywWvJgotKHxVKNyEl8jRcyjMyUvXWxqkYFOMwSrntAU"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/node-snackbar/0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.36/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":200,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: true,
+    post: true
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdnjs.cloudflare.com/ajax/libs/egjs-infinitegrid/4.12.0/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Twikoo 升级 2.0 并接入 Cloudflare Turnstile 人机验证防垃圾评论',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  isShuoshuo: false
+}</script><link rel="stylesheet" href="/css/cat.css"><link rel="stylesheet" href="/css/progress_bar.css" media="defer" onload="this.media='all'"><link rel="stylesheet" href="/css/custom.css"><div id="myscoll"></div><meta name="generator" content="Hexo 7.3.0"></head><body><div id="web_bg" style="background-image: url(/img/芙宁娜.png);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/jojo.jpeg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">39</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">26</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/bangumis/"><i class="fa-fw fas fa-tv"></i><span> 中二病</span></a></div><div class="menus_item"><a class="site-page" href="/comments/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-heart"></i><span> 关于</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-user"></i><span> 本人</span></a></li><li><a class="site-page child" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 唠叨</span></a></li><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background: transparent;"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://tuchuang.voooe.cn/images/2025/11/17/logo.jpg" alt="Logo"><span class="site-name">Ethereal</span></a><a class="nav-page-title" href="/"><span class="site-name">Twikoo 升级 2.0 并接入 Cloudflare Turnstile 人机验证防垃圾评论</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 列表</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/bangumis/"><i class="fa-fw fas fa-tv"></i><span> 中二病</span></a></div><div class="menus_item"><a class="site-page" href="/comments/"><i class="fa-fw fas fa-comments"></i><span> 留言板</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-heart"></i><span> 关于</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-user"></i><span> 本人</span></a></li><li><a class="site-page child" href="/shuoshuo/"><i class="fa-fw fas fa-comment"></i><span> 唠叨</span></a></li><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Twikoo 升级 2.0 并接入 Cloudflare Turnstile 人机验证防垃圾评论</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-24T15:41:46.000Z" title="发表于 2026-12-24 23:41:46">2026-12-24</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-24T15:46:36.647Z" title="更新于 2026-12-24 23:46:36">2026-12-24</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF/Hexo/">Hexo</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF/Hexo/Butterfly/">Butterfly</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF/Hexo/Butterfly/Twikoo/">Twikoo</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="twikoo_visitors"><i class="fa-solid fa-spinner fa-spin"></i></span></span><span class="post-meta-separator">|</span><span class="post-meta-commentcount"><i class="far fa-comments fa-fw post-meta-icon"></i><span class="post-meta-label">评论数:</span><a href="/2026/12/24/twikoo-turnstile/#post-comment"><span id="twikoo-count"><i class="fa-solid fa-spinner fa-spin"></i></span></a></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;本文距离上次更新已过去&quot;,&quot;messageNext&quot;:&quot;天，文中内容可能已过时，请留意时效性。&quot;,&quot;postUpdate&quot;:&quot;2026-12-24 23:46:36&quot;}" hidden></div><h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>最近检查博客评论区的时候，发现冒出来一堆莫名其妙的垃圾评论——要么是挂外链打广告的，要么是一大段英文乱刷。这些基本都是自动化群发机器人直接扫接口发过来的，光靠手动删治标不治本。</p>
+<p>趁着这次顺手优化网站，干脆把 <strong>Twikoo 评论系统升到了最新的 2.0.20</strong>，并给它接上了 <strong>Cloudflare Turnstile 人机验证</strong>。整个过程比想象中顺滑很多，记录一下步骤，方便以后回看。</p>
+<h2 id="为什么选-Cloudflare-Turnstile？"><a href="#为什么选-Cloudflare-Turnstile？" class="headerlink" title="为什么选 Cloudflare Turnstile？"></a>为什么选 Cloudflare Turnstile？</h2><ul>
+<li><strong>免费够用</strong>：Cloudflare 免费套餐直接就能用，个人博客完全无压力。</li>
+<li><strong>体验无感</strong>：托管模式（Managed）下，正常访客基本不用点烦人的九宫格图片，后台自动通过；只有可疑的脚本请求才会被拦下。</li>
+<li><strong>Twikoo 原生支持</strong>：不用自己改前端代码，直接在管理后台填上两个 Key 就生效。</li>
+</ul>
+<hr>
+<h2 id="一、先升级-Twikoo（后端-前端）"><a href="#一、先升级-Twikoo（后端-前端）" class="headerlink" title="一、先升级 Twikoo（后端 + 前端）"></a>一、先升级 Twikoo（后端 + 前端）</h2><p>如果你的 Twikoo 版本比较老，建议先把前后端都升到最新稳定版，避免后台里找不到 Turnstile 配置项或出现兼容性问题。</p>
+<blockquote>
+<p><strong>升级前提醒</strong>：如果是从 <code>1.6.x</code> 跨大版本升级到 <code>2.x</code>，建议先点评论区右上角齿轮 ⚙️ 登录后台，在 <strong>导入导出 → 导出评论</strong> 里备份一份 JSON 数据，有备无患。</p>
+</blockquote>
+<h3 id="1-更新-Vercel-后端"><a href="#1-更新-Vercel-后端" class="headerlink" title="1. 更新 Vercel 后端"></a>1. 更新 Vercel 后端</h3><ol>
+<li>登录 <a target="_blank" rel="noopener" href="https://vercel.com/">Vercel</a> 控制台，进入自己的 <strong>Twikoo</strong> 项目。</li>
+<li>先点顶部 <strong>Settings → General</strong>，确认 <strong>Node.js Version</strong> 为 <code>20.x</code> 或更高（Twikoo 2.0 不再兼容旧版 Node 16）。</li>
+<li>切到 <strong>Deployments</strong>，找到最新一条部署记录，点击右侧的 <strong><code>⋯</code> → Redeploy</strong>。</li>
+<li>**取消勾选 <code>Use existing Build Cache</code>**（非常关键，不取消的话 Vercel 会复用旧缓存，不会重新拉取 <code>latest</code>），点击 <strong>Redeploy</strong>。</li>
+<li>等部署变成绿色 <strong>Ready</strong> 后，直接浏览器打开自己的 Twikoo 云函数地址，看到类似下面这样并且 <code>version</code> 变成 <code>2.0.20</code> 就成功了：</li>
+</ol>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span><span class="attr">&quot;code&quot;</span><span class="punctuation">:</span><span class="number">100</span><span class="punctuation">,</span><span class="attr">&quot;message&quot;</span><span class="punctuation">:</span><span class="string">&quot;Twikoo 云函数运行正常，请参考 https://twikoo.js.org/frontend.html 完成前端的配置&quot;</span><span class="punctuation">,</span><span class="attr">&quot;version&quot;</span><span class="punctuation">:</span><span class="string">&quot;2.0.20&quot;</span><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p><em>(如果重新部署后版本号没变，检查一下 GitHub 上对应 Twikoo 仓库的 <code>package.json</code>，确认 <code>&quot;twikoo-vercel&quot;</code> 写的是 <code>&quot;latest&quot;</code>，而不是写死的旧版本号。)</em></p>
+<h3 id="2-同步更新-Butterfly-前端版本"><a href="#2-同步更新-Butterfly-前端版本" class="headerlink" title="2. 同步更新 Butterfly 前端版本"></a>2. 同步更新 Butterfly 前端版本</h3><p>后端升完后，前端引入的 <code>twikoo.all.min.js</code> 版本也要和后端对齐。</p>
+<p>打开 <code>themes/butterfly/plugins.yml</code>，找到 <code>twikoo</code> 这一段，把 <code>version</code> 改成和后端一致的版本号：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">twikoo:</span></span><br><span class="line">  <span class="attr">name:</span> <span class="string">twikoo</span></span><br><span class="line">  <span class="attr">file:</span> <span class="string">dist/twikoo.all.min.js</span></span><br><span class="line">  <span class="attr">version:</span> <span class="number">2.0</span><span class="number">.20</span></span><br></pre></td></tr></table></figure>
+
+<p>然后重新生成并部署博客：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">npm run clean</span><br><span class="line">npm run build</span><br><span class="line">npm run deploy</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="二、创建-Cloudflare-Turnstile-小组件"><a href="#二、创建-Cloudflare-Turnstile-小组件" class="headerlink" title="二、创建 Cloudflare Turnstile 小组件"></a>二、创建 Cloudflare Turnstile 小组件</h2><ol>
+<li>登录 <a target="_blank" rel="noopener" href="https://dash.cloudflare.com/">Cloudflare 控制台</a>，在左侧菜单找到 <strong>Turnstile</strong>，点击 <strong>Add Widget（添加小组件）</strong>。</li>
+<li>随便填一个小组件名称（比如 <code>blog-twikoo</code>）。</li>
+<li>在 <strong>Hostname（主机名）</strong> 里把博客域名加进去：<ul>
+<li>你的主域名（例如 <code>ethereal.ac.cn</code>）</li>
+<li>带 <code>www</code> 的域名（例如 <code>www.ethereal.ac.cn</code>）</li>
+<li>如果需要本地预览测试，也可以顺手加上 <code>localhost</code></li>
+</ul>
+</li>
+<li><strong>Widget Mode（小组件模式）</strong> 选择 <strong>Managed（托管）</strong>。</li>
+<li>点击创建后，页面会给出两个密钥，先复制下来备用：<ul>
+<li><strong>Site Key（站点密钥）</strong></li>
+<li><strong>Secret Key（密钥）</strong></li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p><strong>注意</strong>：<code>Secret Key</code> 属于私密凭据，只填在 Twikoo 后台即可，千万不要写进 GitHub 仓库或公开截图里。</p>
+</blockquote>
+<hr>
+<h2 id="三、在-Twikoo-后台开启人机验证"><a href="#三、在-Twikoo-后台开启人机验证" class="headerlink" title="三、在 Twikoo 后台开启人机验证"></a>三、在 Twikoo 后台开启人机验证</h2><ol>
+<li>打开博客任意一篇文章，拉到评论区，点击右上角的 <strong>齿轮图标 ⚙️</strong> 登录管理员后台。</li>
+<li>依次进入：<strong>配置管理 → 反垃圾</strong>。</li>
+<li>找到下面两项，填入刚才从 Cloudflare 复制的密钥并保存：<ul>
+<li>**<code>TURNSTILE_SITE_KEY</code>**：填入 Site Key</li>
+<li>**<code>TURNSTILE_SECRET_KEY</code>**：填入 Secret Key</li>
+</ul>
+</li>
+</ol>
+<p>保存后不需要重新部署网站，刷新页面（建议用无痕窗口测试），看到评论提交前出现了 Cloudflare 验证状态，就说明已经生效了。</p>
+<hr>
+<h2 id="四、其他顺手可以加的反垃圾措施"><a href="#四、其他顺手可以加的反垃圾措施" class="headerlink" title="四、其他顺手可以加的反垃圾措施"></a>四、其他顺手可以加的反垃圾措施</h2><p>上了 Turnstile 之后，绝大多数群发机器人就已经被挡在门外了。如果想更稳一点，Twikoo 后台的 <strong>反垃圾</strong> 里还可以配合开启：</p>
+<ul>
+<li><strong>限制频率（<code>LIMIT_PER_MINUTE</code>）</strong>：比如限制单 IP 每分钟最多发 2～3 条，防止恶意刷屏。</li>
+<li><strong>违禁词过滤（<code>FORBIDDEN_WORDS</code>）</strong>：把最近高频出现的广告词、黑产域名关键词用逗号隔开填进去。</li>
+<li><strong>Akismet 检测</strong>：去 <a target="_blank" rel="noopener" href="https://akismet.com/">Akismet</a> 申请一个免费的个人 API Key 填上，对英文垃圾广告识别率很高。</li>
+<li><strong>先审后发</strong>：如果博客平时评论量不算大，也可以直接开启人工审核，配合邮件或推送通知，通过后才在前台展示。</li>
+</ul>
+<p>至于之前已经漏进来的垃圾评论，直接在 Twikoo 后台的 <strong>评论管理</strong> 里按关键词搜出来批量删掉即可。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>好久没回来了，ai发展太快了，我这次优化都是用接入ai来优化的，现在后端和前端统一到了 Twikoo <code>2.0.20</code>，加上 Cloudflare Turnstile 兜底，能把大多数机器人拦在外面。</p>
+</article><div class="post-copyright"><div class="post-copyright__title"><span class="post-copyright-info"><h>Twikoo 升级 2.0 并接入 Cloudflare Turnstile 人机验证防垃圾评论</h></span></div><div class="post-copyright__type"><span class="post-copyright-info"><a href="https://ethereal.ac.cn/2026/12/24/twikoo-turnstile/">https://ethereal.ac.cn/2026/12/24/twikoo-turnstile/</a></span></div><div class="post-copyright-m"><div class="post-copyright-m-info"><div class="post-copyright-a"><h>作者</h><div class="post-copyright-cc-info"><h>Ethereal</h></div></div><div class="post-copyright-c"><h>发布于</h><div class="post-copyright-cc-info"><h>2026-12-24</h></div></div><div class="post-copyright-u"><h>更新于</h><div class="post-copyright-cc-info"><h>2026-12-24</h></div></div><div class="post-copyright-c"><h>许可协议</h><div class="post-copyright-cc-info"><a class="icon" rel="noopener" target="_blank" title="Creative Commons" href="https://creativecommons.org/"><i class="fab fa-creative-commons"></i></a><a rel="noopener" target="_blank" title="CC BY-NC-SA 4.0" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></div></div></div></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Hexo/">Hexo</a><a class="post-meta__tags" href="/tags/Butterfly/">Butterfly</a><a class="post-meta__tags" href="/tags/Twikoo/">Twikoo</a></div><div class="post-share"><div class="social-share" data-image="/img/jojo.jpeg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.4/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.4/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>打赏支持</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="https://ys.mihoyo.com/" target="_blank"><img class="post-qr-code-img" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/%E4%BA%8C%E7%BB%B4%E7%A0%811.jpg" alt="微信"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="https://sr.mihoyo.com/?nav=home" target="_blank"><img class="post-qr-code-img" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/%E4%BA%8C%E7%BB%B4%E7%A0%812.jpg" alt="支付宝"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2025/03/" title="用PicGo+七牛云搭建个人图床"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://tuchuang.ethereal.ac.cn/picgo/20260305180519078.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">用PicGo+七牛云搭建个人图床</div></div><div class="info-2"><div class="info-item-1">前言自网站搭建就一直使用着免费sky图床，导致25年的时候sky图床突然崩了，我大部分文章里的图片都找不到了，也给我一次惨痛的教训，现在被我修修补补的差不多了但也回不去以前的风光了，以此我想自己搭建个人图床省心点，好，废话不多说，我们开始吧！   要做的准备1.PicGo，一个用于快速上传图片并获取图片 URL 链接的工具。下载好。2.七牛云，注册好账号3.一个域名。 开始1.七牛云对象存储配置七牛云给我们提供了10G的免费存储空间，这对个人网站来说，已经足够使用了。登陆账号，打开左上角的控制台旁边的三条杠，在这里我们会看到对象存储Kodo点击。在对象存储，左侧点击空间管理，再点击创建空间，我这里创建过了。   存储空间名称随自己命名，只要不要搞混就行，存储地区这里应为我是没有备案且网站部署在Vercel上，所以选择国外的地区，如果自己有备案的就选国内，访问控制选公开。就好了，最后点击确定。点击后会跳出空间创建成功的提示并要你绑定自定义域名，这里就需要我们之前买的域名，点击绑定域名。   ...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2025/01/18/" title="给Twikoo加个邮箱通知"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://tuchuang.voooe.cn/images/2025/11/17/25.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-01-18</div><div class="info-item-2">给Twikoo加个邮箱通知</div></div><div class="info-2"><div class="info-item-1">注意本Twikoo是在Vercel上部署，如果不是在Vercel上部署请另寻别处  一开始配置邮箱通知时，配置的服务商是QQ的，理由很简单，因为大家都是QQ邮箱来联系，谁知是我忽略了自己的Twikoo是在Vercel上部署的，而Vercel是国外网站的(被ban了)，所以这才想起来看Twikoo的文档和各种资料，最终邮箱通知成功配置好。我觉得也要分享一下以免大家踩坑而放弃。  毕竟是在Vercel上部署的，当然也有它的一个原因。在Vercel中找到你部署Twikoo的项目并点击，找到Settings点击，找到Deployment Protection，看到第一个Vercel Authentication，把它设置为Disabled,并Save。  这之后就没Vercel的事了，接下来就是配置邮箱。官方文档里说过...</div></div></div></a><a class="pagination-related" href="/2025/01/14/%E9%87%8D%E5%A4%A7%E4%BA%8B%E4%BB%B6/" title="Twikoo配置好后，如何在内网使用"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://tuchuang.voooe.cn/images/2025/11/17/17.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-01-14</div><div class="info-item-2">Twikoo配置好后，如何在内网使用</div></div><div class="info-2"><div class="info-item-1">本站的评论系统采用Twikoo + Vercel平台部署 + MongoDB数据库 + 腾讯云购买的域名   历经千辛万苦才把Twikoo配置好，但是发现用内网加载不出来评论，开外网才能加载出来。是因为Vercel被ban了DNS被污染了,所以这次教你们如何用内网访问自己博客的评论系统。  在Vercel打开我们部署Twikoo的项目 在项目里点击Settings(也叫设置) 点击Domains 添加自己的域名:点击Add添加自己的二级域名，我的域名是在腾讯云购买的，本身买的就是二级域名ethereal.ac.cn像这样就只能在域名前面加个twikoo.就成了twikoo.ethereal.ac.cn 然后会出现以下错误:原因很简单因为你没在你的域名服务商添加记录，只要把CNAME,twikoo,cname.vercel-dns.com.添加到域名解析里我的是腾讯云的，买的哪个域名服务商就到对应的服务商里去弄，都能成功的 添加好后，再回到Vercel里，等一会就成功了  </div></div></div></a><a class="pagination-related" href="/2025/02/15/api/" title="半成品随机图api"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://tuchuang.voooe.cn/images/2025/11/17/15.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-15</div><div class="info-item-2">半成品随机图api</div></div><div class="info-2"><div class="info-item-1">用冰刻无痕大佬推荐的随机图api接口,用了很不错，但有几个图片不对自己的xp(其实是站长自己给自己找事，跟随机图api接口没关系),所以突发奇想，自己弄个api接口。因为懒站长一直都是用Vercel部署的，也没买服务器。索性直接在github上找到了半成品项目，只要把自己找到的图片下载好，放到项目的images里，再用Vercel部署这个项目，想要快一点加速就用解析一下域名。这是我找到的项目，随机图api，Fork到自己的github仓库，你可以用他images里的图片，也可以把里面的图片都删除，再放上自己下载好的图片，注意格式是要webp的，(觉得好用的话可以给这个项目的作者一个星⭐支持一下)以下是我自己弄好的随机图api接口:https://api.ethereal.ac.cn/api/random你们想用也可以拿去用，等我后面有时间了会上传一些图片的。 </div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/jojo.jpeg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Ethereal</div><div class="author-info-description">今天做点什么好呢</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">39</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">26</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/ethereal37"><i></i><span>🛰️前往小家...</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/ethereal37" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:3268000457@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content"><center>主域名：<br><a href="https://ethereal.ac.cn"><b><font color="#5ea6e5">https://ethereal.ac.cn</font></b></a><br><a target="_blank" rel="noopener" href="https://www.ethereal.ac.cn"><b><font color="#5ea6e5">www.ethereal.ac.cn</font></b></a><br>最近搭建了 GitHub + Vercel 的随机图 API，反正都是自己喜欢的图片（白天加载会比较卡，晚上就好了）。</center></div><div id="welcome-info"></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%80%89-Cloudflare-Turnstile%EF%BC%9F"><span class="toc-number">2.</span> <span class="toc-text">为什么选 Cloudflare Turnstile？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E5%8D%87%E7%BA%A7-Twikoo%EF%BC%88%E5%90%8E%E7%AB%AF-%E5%89%8D%E7%AB%AF%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">一、先升级 Twikoo（后端 + 前端）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%9B%B4%E6%96%B0-Vercel-%E5%90%8E%E7%AB%AF"><span class="toc-number">3.1.</span> <span class="toc-text">1. 更新 Vercel 后端</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%90%8C%E6%AD%A5%E6%9B%B4%E6%96%B0-Butterfly-%E5%89%8D%E7%AB%AF%E7%89%88%E6%9C%AC"><span class="toc-number">3.2.</span> <span class="toc-text">2. 同步更新 Butterfly 前端版本</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%88%9B%E5%BB%BA-Cloudflare-Turnstile-%E5%B0%8F%E7%BB%84%E4%BB%B6"><span class="toc-number">4.</span> <span class="toc-text">二、创建 Cloudflare Turnstile 小组件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%9C%A8-Twikoo-%E5%90%8E%E5%8F%B0%E5%BC%80%E5%90%AF%E4%BA%BA%E6%9C%BA%E9%AA%8C%E8%AF%81"><span class="toc-number">5.</span> <span class="toc-text">三、在 Twikoo 后台开启人机验证</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%85%B6%E4%BB%96%E9%A1%BA%E6%89%8B%E5%8F%AF%E4%BB%A5%E5%8A%A0%E7%9A%84%E5%8F%8D%E5%9E%83%E5%9C%BE%E6%8E%AA%E6%96%BD"><span class="toc-number">6.</span> <span class="toc-text">四、其他顺手可以加的反垃圾措施</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-number">7.</span> <span class="toc-text">总结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/24/twikoo-turnstile/" title="Twikoo 升级 2.0 并接入 Cloudflare Turnstile 人机验证防垃圾评论"><div style="background: transparent?8959"></div></a><div class="content"><a class="title" href="/2026/12/24/twikoo-turnstile/" title="Twikoo 升级 2.0 并接入 Cloudflare Turnstile 人机验证防垃圾评论">Twikoo 升级 2.0 并接入 Cloudflare Turnstile 人机验证防垃圾评论</a><time datetime="2026-12-24T15:41:46.000Z" title="发表于 2026-12-24 23:41:46">2026-12-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/03/" title="用PicGo+七牛云搭建个人图床"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://tuchuang.ethereal.ac.cn/picgo/20260305180519078.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="用PicGo+七牛云搭建个人图床"/></a><div class="content"><a class="title" href="/2025/03/" title="用PicGo+七牛云搭建个人图床">用PicGo+七牛云搭建个人图床</a><time datetime="2026-03-05T06:06:22.000Z" title="发表于 2026-03-05 14:06:22">2026-03-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/09/29/" title="近况"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://tuchuang.voooe.cn/images/2025/11/17/45.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="近况"/></a><div class="content"><a class="title" href="/2025/09/29/" title="近况">近况</a><time datetime="2025-09-29T06:06:22.000Z" title="发表于 2025-09-29 14:06:22">2025-09-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/09/07/" title="开始"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://tuchuang.ethereal.ac.cn/picgo/20260305162324453.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="开始"/></a><div class="content"><a class="title" href="/2025/09/07/" title="开始">开始</a><time datetime="2025-09-07T06:06:22.000Z" title="发表于 2025-09-07 14:06:22">2025-09-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/06/03/Mysql%E9%A2%98%E7%9B%AE/" title="用MySQL随机生成6位验证码?"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://tuchuang.voooe.cn/images/2025/11/17/44.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="用MySQL随机生成6位验证码?"/></a><div class="content"><a class="title" href="/2025/06/03/Mysql%E9%A2%98%E7%9B%AE/" title="用MySQL随机生成6位验证码?">用MySQL随机生成6位验证码?</a><time datetime="2025-06-03T13:51:00.000Z" title="发表于 2025-06-03 21:51:00">2025-06-03</time></div></div></div></div></div></div></main><footer id="footer" style="background: transparent;"><div id="footer-wrap"><div class="copyright">&copy;2024 - 2026 By Ethereal</div><div class="footer_custom_text"><a href="https://icp.gov.moe/?keyword=20250624" target="_blank">萌ICP备20250624号</a></div><div id="site-runtime">本站居然存活了：<strong id="runtime-text"></strong><span id="heartbeat">❤️</span></div><div id="workboard"><img id="status-badge" alt="状态徽章" style="display:none;"/><div id="voyager-line">旅行者1号当前距离地球：<strong id="voyager-km">--</strong> 千米，约为 <strong id="voyager-au">--</strong> 个天文单位 🚀</div></div></div><script>(function () {
+  const startDate = new Date(2024, 11, 26); // 2024-12-26（本地时区）
+  const voyagerSpeed = 17; // 千米/秒
+  const AU = 149597870.7; // 1 天文单位（千米）
+  const voyagerStartDate = new Date("2022-08-01T00:00:00Z");
+
+  function updateRuntime() {
+    const now = new Date();
+    let years = now.getFullYear() - startDate.getFullYear();
+    let months = now.getMonth() - startDate.getMonth();
+    let days = now.getDate() - startDate.getDate();
+
+    if (days < 0) {
+      months -= 1;
+      const prevMonthLastDay = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+      days += prevMonthLastDay;
+    }
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+
+    const runtimeText = document.getElementById('runtime-text');
+    if (runtimeText) {
+      runtimeText.textContent = `${years}年 ${months}月 ${days}天`;
+    }
+  }
+
+  let lastBadgeMode = null;
+  function updateBoard() {
+    const now = new Date();
+    const elapsedSeconds = Math.floor((now - voyagerStartDate) / 1000);
+    const voyagerDistance = Math.trunc(23400000000 + elapsedSeconds * voyagerSpeed);
+    const voyagerAU = (voyagerDistance / AU).toFixed(6);
+
+    const kmEl = document.getElementById('voyager-km');
+    const auEl = document.getElementById('voyager-au');
+    if (kmEl) kmEl.textContent = voyagerDistance.toLocaleString();
+    if (auEl) auEl.textContent = voyagerAU;
+
+    const isDaytime = now.getHours() >= 9 && now.getHours() < 18;
+    if (isDaytime !== lastBadgeMode) {
+      lastBadgeMode = isDaytime;
+      const badgeEl = document.getElementById('status-badge');
+      if (badgeEl) {
+        badgeEl.src = isDaytime
+          ? "https://img.shields.io/badge/👩‍💻上课了-摸鱼🐟-blue"
+          : "https://img.shields.io/badge/🧰下班了-科研结束,游戏启动🎮-blue";
+        badgeEl.title = isDaytime
+          ? "什么时候能够实现财富自由呀~"
+          : "下班了就该开开心心地玩耍~";
+        badgeEl.style.display = "inline-block";
+      }
+    }
+  }
+
+  if (window._footerTimer) clearInterval(window._footerTimer);
+  if (window._runtimeTimer) clearInterval(window._runtimeTimer);
+
+  updateRuntime();
+  updateBoard();
+  window._runtimeTimer = setInterval(updateRuntime, 1000 * 60 * 60);
+  window._footerTimer = setInterval(updateBoard, 1000);
+})();</script></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">简</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="chat-btn" type="button" title="聊天"><i class="fas fa-message"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button><button id="go-down" type="button" title="直达底部" onclick="btf.scrollToDest(document.body.scrollHeight, 500)"><i class="fas fa-arrow-down"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/5.0.36/fancybox/fancybox.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-lazyload/19.1.3/lazyload.iife.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/node-snackbar/0.1.16/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.isShuoshuo
+  const option = null
+
+  const getCount = () => {
+    const countELement = document.getElementById('twikoo-count')
+    if(!countELement) return
+    twikoo.getCommentsCount({
+      envId: 'https://twikoo.ethereal.ac.cn/',
+      region: '',
+      urls: [window.location.pathname],
+      includeReply: false
+    }).then(res => {
+      countELement.textContent = res[0].count
+    }).catch(err => {
+      console.error(err)
+    })
+  }
+
+  const init = (el = document, path = location.pathname) => {
+    twikoo.init({
+      el: el.querySelector('#twikoo-wrap'),
+      envId: 'https://twikoo.ethereal.ac.cn/',
+      region: '',
+      onCommentLoaded: () => {
+        btf.loadLightbox(document.querySelectorAll('#twikoo .tk-content img:not(.tk-owo-emotion)'))
+      },
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    GLOBAL_CONFIG_SITE.isPost && getCount()
+
+    isShuoshuo && (window.shuoshuoComment.destroyTwikoo = () => {
+      if (el.children.length) {
+        el.innerHTML = ''
+        el.classList.add('no-comment')
+      }
+    })
+  }
+
+  const loadTwikoo = (el, path) => {
+    if (typeof twikoo === 'object') setTimeout(() => init(el, path), 0)
+    else btf.getScript('https://cdnjs.cloudflare.com/ajax/libs/twikoo/2.0.20/twikoo.all.min.js').then(() => init(el, path))
+  }
+
+  if (isShuoshuo) {
+    'Twikoo' === 'Twikoo'
+      ? window.shuoshuoComment = { loadComment: loadTwikoo }
+      : window.loadOtherComment = loadTwikoo
+    return
+  }
+
+  if ('Twikoo' === 'Twikoo' || !false) {
+    if (false) btf.loadComment(document.getElementById('twikoo-wrap'), loadTwikoo)
+    else loadTwikoo()
+  } else {
+    window.loadOtherComment = loadTwikoo
+  }
+})()</script></div><script async src="https://npm.elemecdn.com/tzy-blog/lib/js/other/sakura.js"></script><script src="https://cdn.staticfile.org/jquery/3.6.3/jquery.min.js"></script><span id="fps"></span><script async src="/js/fps.js"></script><div class="aplayer no-destroy" data-id="13093634761" data-server="netease" data-type="playlist" data-fixed="true" data-mini="true" data-listFolded="false" data-order="random" data-lrctype="1" data-preload="none" data-autoplay="true" muted></div><script defer type="text/javascript" src="https://cdn1.tianli0.top/npm/sweetalert2@8.19.0/dist/sweetalert2.all.js"></script><script defer src="/js/lunar.js"></script><script defer src="/js/day.js"></script><script defer data-pjax src="/js/cat.js"></script><script async src="//npm.elemecdn.com/pace-js@1.2.4/pace.min.js"></script><script defer src="/js/cursor.js"></script><script async src="/js/title.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.4/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script>(() => {
+  const isChatBtn = true
+  const isChatHideShow = false
+
+  if (isChatBtn) {
+    const close = () => {
+      Chatra('minimizeWidget')
+      Chatra('hide')
+    }
+
+    const open = () => {
+      Chatra('openChat', true)
+      Chatra('show')
+    }
+
+    window.ChatraSetup = { startHidden: true }
+  
+    window.chatBtnFn = () => {
+      document.getElementById('chatra').classList.contains('chatra--expanded') ? close() : open()
+    }
+  } else if (isChatHideShow) {
+    window.chatBtn = {
+      hide: () => Chatra('hide'),
+      show: () => Chatra('show')
+    }
+  }
+
+  (function(d, w, c) {
+    w.ChatraID = 'Wx7cxj2S2kBsAmpz6'
+    var s = d.createElement('script')
+    w[c] = w[c] || function() {
+      (w[c].q = w[c].q || []).push(arguments)
+    }
+    s.async = true
+    s.src = 'https://call.chatra.io/chatra.js'
+    if (d.head) d.head.appendChild(s)
+  })(document, window, 'Chatra')
+})()</script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aplayer/1.10.1/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdnjs.cloudflare.com/ajax/libs/aplayer/1.10.1/APlayer.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.4/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdnjs.cloudflare.com/ajax/libs/pjax/0.2.8/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => fn())
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      pjax.loadUrl('/404.html')
+    }
+  })
+})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div><!-- hexo injector body_end start --> <script data-pjax>if(document.getElementById('recent-posts') && (location.pathname ==='/'|| '/' ==='all')){
+    var parent = document.getElementById('recent-posts');
+    var child = '<div class="recent-post-item" style="width:100%;height: auto"><div id="catalog_magnet"><div class="magnet_item"><a class="magnet_link" href="https://ethereal.ac.cn/categories/技术/"><div class="magnet_link_context" style=""><span style="font-weight:500;flex:1">📚 Etherealの技术分享 (18)</span><span style="padding:0px 4px;border-radius: 8px;"><i class="fas fa-arrow-circle-right"></i></span></div></a></div><div class="magnet_item"><a class="magnet_link" href="https://ethereal.ac.cn/categories/游戏/"><div class="magnet_link_context" style=""><span style="font-weight:500;flex:1">🎮 Etherealの游戏体验 (3)</span><span style="padding:0px 4px;border-radius: 8px;"><i class="fas fa-arrow-circle-right"></i></span></div></a></div><div class="magnet_item"><a class="magnet_link" href="https://ethereal.ac.cn/categories/生活/"><div class="magnet_link_context" style=""><span style="font-weight:500;flex:1">🐱 Etherealの生活趣闻 (14)</span><span style="padding:0px 4px;border-radius: 8px;"><i class="fas fa-arrow-circle-right"></i></span></div></a></div><div class="magnet_item"><a class="magnet_link" href="https://ethereal.ac.cn/categories/编程/"><div class="magnet_link_context" style=""><span style="font-weight:500;flex:1">💻 Etherealの编程学习 (2)</span><span style="padding:0px 4px;border-radius: 8px;"><i class="fas fa-arrow-circle-right"></i></span></div></a></div><div class="magnet_item" style="visibility: hidden"></div><div class="magnet_item" style="visibility: hidden"></div><a class="magnet_link_more"  href="https://ethereal.ac.cn/categories" style="flex:1;text-align: center;margin-bottom: 10px;">查看更多...</a></div></div>';
+    console.log('已挂载magnet')
+    parent.insertAdjacentHTML("afterbegin",child)}
+     </script><style>#catalog_magnet{flex-wrap: wrap;display: flex;width:100%;justify-content:space-between;padding: 10px 10px 0 10px;align-content: flex-start;}.magnet_item{flex-basis: calc(33.333333333333336% - 5px);background: #f2f2f2;margin-bottom: 10px;border-radius: 8px;transition: all 0.2s ease-in-out;}.magnet_item:hover{background: #b30070}.magnet_link_more{color:#555}.magnet_link{color:black}.magnet_link:hover{color:white}@media screen and (max-width: 600px) {.magnet_item {flex-basis: 100%;}}.magnet_link_context{display:flex;padding: 10px;font-size:16px;transition: all 0.2s ease-in-out;}.magnet_link_context:hover{padding: 10px 20px;}</style>
+    <style></style><!-- hexo injector body_end end --></body></html>
