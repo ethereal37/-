@@ -2,7 +2,7 @@
 title: Twikoo 升级 2.0 并接入 Cloudflare Turnstile 人机验证防垃圾评论
 date: 2026-12-24 23:41:46
 top_img: transparent
-# cover: https://你的图床链接/cover.webp
+cover: https://tuchuang.ethereal.ac.cn/picgo/20261224235149774.webp
 description: 记录 Hexo Butterfly 博客把 Twikoo 评论系统升级到 2.0.20，并接入 Cloudflare Turnstile 人机验证拦截垃圾广告和英文机器人评论的完整过程。
 copyright_info: 此文章版权归Ethereal所有，如有转载，请注明来自原作者
 tags:
