@@ -1,0 +1,126 @@
+#footer-wrap
+  if theme.footer.owner.enable
+    - const currentYear = new Date().getFullYear()
+    - const sinceYear = theme.footer.owner.since
+    .copyright
+      if sinceYear && sinceYear != currentYear
+        != `&copy;${sinceYear} - ${currentYear} By ${config.author}`
+      else
+        != `&copy;${currentYear} By ${config.author}`
+  if theme.footer.copyright
+    .framework-info
+      span= _p('footer.framework') + ' '
+      a(href='https://hexo.io')= 'Hexo'
+      span.footer-separator |
+      span= _p('footer.theme') + ' '
+      a(href='https://github.com/jerryc127/hexo-theme-butterfly')= 'Butterfly'
+  if theme.footer.custom_text
+    .footer_custom_text!= theme.footer.custom_text
+  div#site-runtime
+    | 本站居然存活了：
+    strong#runtime-text
+    span#heartbeat ❤️
+  div#workboard
+    img#status-badge(alt="状态徽章" style="display:none;")
+    div#voyager-line
+      | 旅行者1号当前距离地球：
+      strong#voyager-km --
+      |  千米，约为 
+      strong#voyager-au --
+      |  个天文单位 🚀
+  .footer-badges
+    a.footer-badge(href="https://hexo.io" target="_blank" rel="noopener" title="由 Hexo 强力驱动")
+      span.badge-subject
+        i.fas.fa-cube
+        |  Frame
+      span.badge-value.badge-blue Hexo
+    a.footer-badge(href="https://butterfly.js.org/" target="_blank" rel="noopener" title="使用 Butterfly 主题")
+      span.badge-subject
+        i.fas.fa-palette
+        |  Theme
+      span.badge-value.badge-purple Butterfly
+    a.footer-badge(href="https://vercel.com/home" target="_blank" rel="noopener" title="主站托管于 Vercel")
+      span.badge-subject
+        i.fas.fa-cloud
+        |  Hosted
+      span.badge-value.badge-green Vercel
+    a.footer-badge(href="https://pages.edgeone.ai/zh" target="_blank" rel="noopener" title="备用站点托管于 EdgeOne Pages")
+      span.badge-subject
+        i.fas.fa-bolt
+        |  Backup
+      span.badge-value.badge-cyan EdgeOne
+    a.footer-badge(href="https://registry.npmmirror.com" target="_blank" rel="noopener" title="静态资源由 npmmirror 加速")
+      span.badge-subject
+        i.fas.fa-rocket
+        |  CDN
+      span.badge-value.badge-orange npmmirror
+    a.footer-badge(href="https://github.com/ethereal37" target="_blank" rel="noopener" title="源码托管于 GitHub")
+      span.badge-subject
+        i.fab.fa-github
+        |  Source
+      span.badge-value.badge-pink GitHub
+script.
+  (function () {
+    const startDate = new Date(2024, 11, 26); // 2024-12-26（本地时区）
+    const voyagerSpeed = 17; // 千米/秒
+    const AU = 149597870.7; // 1 天文单位（千米）
+    const voyagerStartDate = new Date("2022-08-01T00:00:00Z");
+
+    function updateRuntime() {
+      const now = new Date();
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthLastDay = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthLastDay;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const runtimeText = document.getElementById('runtime-text');
+      if (runtimeText) {
+        runtimeText.textContent = `${years}年 ${months}月 ${days}天`;
+      }
+    }
+
+    let lastBadgeMode = null;
+    function updateBoard() {
+      const now = new Date();
+      const elapsedSeconds = Math.floor((now - voyagerStartDate) / 1000);
+      const voyagerDistance = Math.trunc(23400000000 + elapsedSeconds * voyagerSpeed);
+      const voyagerAU = (voyagerDistance / AU).toFixed(6);
+
+      const kmEl = document.getElementById('voyager-km');
+      const auEl = document.getElementById('voyager-au');
+      if (kmEl) kmEl.textContent = voyagerDistance.toLocaleString();
+      if (auEl) auEl.textContent = voyagerAU;
+
+      const isDaytime = now.getHours() >= 9 && now.getHours() < 18;
+      if (isDaytime !== lastBadgeMode) {
+        lastBadgeMode = isDaytime;
+        const badgeEl = document.getElementById('status-badge');
+        if (badgeEl) {
+          badgeEl.src = isDaytime
+            ? "https://img.shields.io/badge/👩‍💻上课了-摸鱼🐟-blue"
+            : "https://img.shields.io/badge/🧰下班了-科研结束,游戏启动🎮-blue";
+          badgeEl.title = isDaytime
+            ? "什么时候能够实现财富自由呀~"
+            : "下班了就该开开心心地玩耍~";
+          badgeEl.style.display = "inline-block";
+        }
+      }
+    }
+
+    if (window._footerTimer) clearInterval(window._footerTimer);
+    if (window._runtimeTimer) clearInterval(window._runtimeTimer);
+
+    updateRuntime();
+    updateBoard();
+    window._runtimeTimer = setInterval(updateRuntime, 1000 * 60 * 60);
+    window._footerTimer = setInterval(updateBoard, 1000);
+  })();
