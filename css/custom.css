@@ -969,3 +969,476 @@ code,
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(140, 197, 245, 0.4);
 }
+
+/* 侧边栏「苹果风日历」卡片（iOS / macOS Widget 风格 · 主题水蓝配色） */
+#aside-content .card-widget.card-apple-calendar {
+  padding: 18px 18px 16px !important;
+  margin-bottom: 20px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+#aside-content .card-widget.card-apple-calendar > .item-headline {
+  display: none !important;
+}
+
+.apple-cal {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.apple-cal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.apple-cal-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.apple-cal-month {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  color: #1d1d1f;
+  font-variant-numeric: tabular-nums;
+}
+
+.apple-cal-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #3d8bd4;
+  letter-spacing: 0.1px;
+}
+
+.apple-cal-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.apple-cal-today-btn {
+  height: 24px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(94, 166, 229, 0.14);
+  color: #3d8bd4;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 24px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease, opacity 0.18s ease;
+}
+
+.apple-cal-today-btn:hover {
+  background: rgba(94, 166, 229, 0.24);
+}
+
+.apple-cal-today-btn:active {
+  transform: scale(0.95);
+}
+
+.apple-cal-today-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.apple-cal-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(94, 166, 229, 0.1);
+  color: #3d8bd4;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.apple-cal-nav-btn:hover {
+  background: rgba(94, 166, 229, 0.22);
+  color: #2f6fa8;
+}
+
+.apple-cal-nav-btn:active {
+  transform: scale(0.92);
+}
+
+.apple-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.apple-cal-weekdays span {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(60, 60, 67, 0.65);
+  line-height: 22px;
+}
+
+.apple-cal-weekdays span.is-weekend {
+  color: rgba(60, 60, 67, 0.38);
+}
+
+.apple-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 3px;
+  column-gap: 2px;
+  text-align: center;
+}
+
+.apple-cal-day {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto;
+  padding: 0;
+  border: 1.5px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.apple-cal-day:hover {
+  background: rgba(94, 166, 229, 0.12);
+}
+
+.apple-cal-day:active {
+  transform: scale(0.92);
+}
+
+.apple-cal-day.is-weekend {
+  color: rgba(60, 60, 67, 0.52);
+}
+
+.apple-cal-day.is-other {
+  color: rgba(60, 60, 67, 0.24);
+}
+
+.apple-cal-day.is-selected:not(.is-today) {
+  background: rgba(94, 166, 229, 0.14);
+  border-color: rgba(94, 166, 229, 0.5);
+  color: #3d8bd4;
+  font-weight: 600;
+}
+
+.apple-cal-day.is-today {
+  background: linear-gradient(135deg, #6cb4f0 0%, #4a96de 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(94, 166, 229, 0.42);
+}
+
+.apple-cal-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(94, 166, 229, 0.18);
+}
+
+.apple-cal-footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.apple-cal-lunar {
+  color: rgba(29, 29, 31, 0.78);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apple-cal-progress-text {
+  color: rgba(60, 60, 67, 0.58);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.apple-cal-progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(94, 166, 229, 0.15);
+  overflow: hidden;
+}
+
+.apple-cal-progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8cc5f5 0%, #4a96de 100%);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 苹果风日历暗色模式适配 */
+[data-theme="dark"] .apple-cal-month {
+  color: #f5f5f7;
+}
+
+[data-theme="dark"] .apple-cal-subtitle {
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .apple-cal-today-btn {
+  background: rgba(140, 197, 245, 0.18);
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .apple-cal-today-btn:hover {
+  background: rgba(140, 197, 245, 0.28);
+}
+
+[data-theme="dark"] .apple-cal-nav-btn {
+  background: rgba(140, 197, 245, 0.12);
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .apple-cal-nav-btn:hover {
+  background: rgba(140, 197, 245, 0.22);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .apple-cal-weekdays span {
+  color: rgba(235, 235, 245, 0.62);
+}
+
+[data-theme="dark"] .apple-cal-weekdays span.is-weekend {
+  color: rgba(235, 235, 245, 0.35);
+}
+
+[data-theme="dark"] .apple-cal-day {
+  color: #f5f5f7;
+}
+
+[data-theme="dark"] .apple-cal-day:hover {
+  background: rgba(140, 197, 245, 0.14);
+}
+
+[data-theme="dark"] .apple-cal-day.is-weekend {
+  color: rgba(235, 235, 245, 0.52);
+}
+
+[data-theme="dark"] .apple-cal-day.is-other {
+  color: rgba(235, 235, 245, 0.22);
+}
+
+[data-theme="dark"] .apple-cal-day.is-selected:not(.is-today) {
+  background: rgba(140, 197, 245, 0.18);
+  border-color: rgba(140, 197, 245, 0.5);
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .apple-cal-day.is-today {
+  background: linear-gradient(135deg, #6cb4f0 0%, #3d8bd4 100%) !important;
+  box-shadow: 0 3px 10px rgba(94, 166, 229, 0.45);
+}
+
+[data-theme="dark"] .apple-cal-footer {
+  border-top-color: rgba(140, 197, 245, 0.16);
+}
+
+[data-theme="dark"] .apple-cal-lunar {
+  color: rgba(245, 245, 247, 0.84);
+}
+
+[data-theme="dark"] .apple-cal-progress-text {
+  color: rgba(235, 235, 245, 0.55);
+}
+
+[data-theme="dark"] .apple-cal-progress-track {
+  background: rgba(140, 197, 245, 0.14);
+}
+
+[data-theme="dark"] .apple-cal-progress-fill {
+  background: linear-gradient(90deg, #5ea6e5 0%, #8cc5f5 100%);
+}
+
+/* 侧边栏「春节倒计时」卡片（主题水蓝玻璃风） */
+#aside-content .card-widget.card-spring-countdown {
+  padding: 18px 18px !important;
+  margin-bottom: 20px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+#aside-content .card-widget.card-spring-countdown > .item-headline {
+  display: none !important;
+}
+
+.spring-cd {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.spring-cd-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.spring-cd-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1d1d1f;
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+}
+
+.spring-cd-days {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 4px 0 3px;
+  color: #3d8bd4;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+}
+
+.spring-cd-date {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(60, 60, 67, 0.56);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.spring-cd-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spring-cd-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spring-cd-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(29, 29, 31, 0.8);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.spring-cd-bar {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(94, 166, 229, 0.12);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.spring-cd-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  border-radius: 7px;
+  background: linear-gradient(90deg, rgba(140, 197, 245, 0.45) 0%, rgba(94, 166, 229, 0.55) 100%);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.spring-cd-bar-pct,
+.spring-cd-bar-rem {
+  position: relative;
+  z-index: 1;
+  font-size: 11.5px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.spring-cd-bar-pct {
+  font-weight: 700;
+  color: #2c6fb3;
+}
+
+.spring-cd-bar-rem {
+  font-weight: 500;
+  color: rgba(45, 55, 72, 0.72);
+}
+
+/* 春节倒计时暗色模式适配 */
+[data-theme="dark"] .spring-cd-title {
+  color: #f5f5f7;
+}
+
+[data-theme="dark"] .spring-cd-days {
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .spring-cd-date {
+  color: rgba(235, 235, 245, 0.52);
+}
+
+[data-theme="dark"] .spring-cd-label {
+  color: rgba(245, 245, 247, 0.82);
+}
+
+[data-theme="dark"] .spring-cd-bar {
+  background: rgba(140, 197, 245, 0.12);
+}
+
+[data-theme="dark"] .spring-cd-bar-fill {
+  background: linear-gradient(90deg, rgba(94, 166, 229, 0.35) 0%, rgba(140, 197, 245, 0.48) 100%);
+}
+
+[data-theme="dark"] .spring-cd-bar-pct {
+  color: #b5ddff;
+}
+
+[data-theme="dark"] .spring-cd-bar-rem {
+  color: rgba(235, 235, 245, 0.75);
+}
