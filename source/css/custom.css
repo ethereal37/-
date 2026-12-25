@@ -590,3 +590,135 @@ code,
 .footer-badge .badge-cyan { background: #0097a7; }
 .footer-badge .badge-orange { background: #e68a00; }
 .footer-badge .badge-pink { background: #c2185b; }
+
+/* 侧边栏「网站信息」现代 Bento 网格卡片（与芙宁娜水蓝玻璃风统一） */
+.card-webinfo .item-headline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(94, 166, 229, 0.18);
+  font-weight: 600;
+}
+
+.card-webinfo .item-headline i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(94, 166, 229, 0.15);
+  color: #5ea6e5;
+  font-size: 14px;
+}
+
+.card-webinfo .webinfo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 2px 0 0 !important;
+}
+
+.card-webinfo .webinfo .webinfo-item {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 12px !important;
+  border-radius: 12px;
+  background: rgba(94, 166, 229, 0.08);
+  border: 1px solid rgba(94, 166, 229, 0.18);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card-webinfo .webinfo .webinfo-item:hover {
+  transform: translateY(-2px);
+  background: rgba(94, 166, 229, 0.13);
+  border-color: rgba(94, 166, 229, 0.45);
+  box-shadow: 0 4px 12px rgba(94, 166, 229, 0.14);
+}
+
+.card-webinfo .webinfo .webinfo-item .item-name {
+  padding: 0 !important;
+  font-size: 12px;
+  line-height: 1.3;
+  color: rgba(60, 72, 88, 0.72);
+  white-space: nowrap;
+}
+
+.card-webinfo .webinfo .webinfo-item .item-count {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #3d8bd4;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+}
+
+/* 最后一项（最后更新时间）跨满两列，做成底部状态条 */
+.card-webinfo .webinfo .webinfo-item:last-child {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px !important;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.card-webinfo .webinfo .webinfo-item:last-child .item-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-webinfo .webinfo .webinfo-item:last-child .item-name::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5ea6e5;
+  box-shadow: 0 0 6px rgba(94, 166, 229, 0.8);
+}
+
+.card-webinfo .webinfo .webinfo-item:last-child .item-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a90d9;
+}
+
+/* 暗色模式适配 */
+[data-theme="dark"] .card-webinfo .item-headline {
+  border-bottom-color: rgba(140, 197, 245, 0.16);
+}
+
+[data-theme="dark"] .card-webinfo .item-headline i {
+  background: rgba(140, 197, 245, 0.16);
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .card-webinfo .webinfo .webinfo-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(140, 197, 245, 0.14);
+}
+
+[data-theme="dark"] .card-webinfo .webinfo .webinfo-item:hover {
+  background: rgba(94, 166, 229, 0.14);
+  border-color: rgba(140, 197, 245, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .card-webinfo .webinfo .webinfo-item .item-name {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+[data-theme="dark"] .card-webinfo .webinfo .webinfo-item .item-count {
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .card-webinfo .webinfo .webinfo-item:last-child {
+  background: rgba(255, 255, 255, 0.04);
+}
