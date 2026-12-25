@@ -1,0 +1,79 @@
+bottom:
+  - class_name: card-apple-calendar
+    id_name: card-apple-calendar
+    name: 日历
+    icon: fas fa-calendar-alt
+    order: -2
+    html: |
+      <div class="apple-cal" id="apple-calendar-widget" aria-label="苹果风日历">
+        <div class="apple-cal-header">
+          <div class="apple-cal-title-wrap">
+            <div class="apple-cal-month" id="apple-cal-month">--</div>
+            <div class="apple-cal-subtitle" id="apple-cal-subtitle">--</div>
+          </div>
+          <div class="apple-cal-controls">
+            <button type="button" class="apple-cal-today-btn" id="apple-cal-today" title="回到今天">今天</button>
+            <button type="button" class="apple-cal-nav-btn" id="apple-cal-prev" aria-label="上个月" title="上个月">&#8249;</button>
+            <button type="button" class="apple-cal-nav-btn" id="apple-cal-next" aria-label="下个月" title="下个月">&#8250;</button>
+          </div>
+        </div>
+        <div class="apple-cal-weekdays" aria-hidden="true">
+          <span class="is-weekend">日</span>
+          <span>一</span>
+          <span>二</span>
+          <span>三</span>
+          <span>四</span>
+          <span>五</span>
+          <span class="is-weekend">六</span>
+        </div>
+        <div class="apple-cal-grid" id="apple-cal-grid"></div>
+        <div class="apple-cal-footer">
+          <div class="apple-cal-footer-top">
+            <span class="apple-cal-lunar" id="apple-cal-lunar">--</span>
+            <span class="apple-cal-progress-text" id="apple-cal-progress-text">--</span>
+          </div>
+          <div class="apple-cal-progress-track">
+            <div class="apple-cal-progress-fill" id="apple-cal-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+  - class_name: card-spring-countdown
+    id_name: card-spring-countdown
+    name: 春节倒计时
+    icon: fas fa-hourglass-half
+    order: -1
+    html: |
+      <div class="spring-cd" id="spring-countdown-widget" aria-label="春节倒计时">
+        <div class="spring-cd-left">
+          <div class="spring-cd-title" id="spring-cd-title">距离春节</div>
+          <div class="spring-cd-days" id="spring-cd-days">--</div>
+          <div class="spring-cd-date" id="spring-cd-date">----/--/--</div>
+        </div>
+        <div class="spring-cd-right">
+          <div class="spring-cd-row">
+            <span class="spring-cd-label">本年</span>
+            <div class="spring-cd-bar">
+              <div class="spring-cd-bar-fill" id="spring-cd-year-fill"></div>
+              <span class="spring-cd-bar-pct" id="spring-cd-year-pct">--%</span>
+              <span class="spring-cd-bar-rem" id="spring-cd-year-rem">还剩 -- 天</span>
+            </div>
+          </div>
+          <div class="spring-cd-row">
+            <span class="spring-cd-label">本月</span>
+            <div class="spring-cd-bar">
+              <div class="spring-cd-bar-fill" id="spring-cd-month-fill"></div>
+              <span class="spring-cd-bar-pct" id="spring-cd-month-pct">--%</span>
+              <span class="spring-cd-bar-rem" id="spring-cd-month-rem">还剩 -- 天</span>
+            </div>
+          </div>
+          <div class="spring-cd-row">
+            <span class="spring-cd-label">本周</span>
+            <div class="spring-cd-bar">
+              <div class="spring-cd-bar-fill" id="spring-cd-week-fill"></div>
+              <span class="spring-cd-bar-pct" id="spring-cd-week-pct">--%</span>
+              <span class="spring-cd-bar-rem" id="spring-cd-week-rem">还剩 -- 天</span>
+            </div>
+          </div>
+        </div>
+      </div>

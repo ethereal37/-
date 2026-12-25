@@ -299,7 +299,7 @@ aside:
     enable: true
     content: '<div class="anno-routes"><div class="anno-route-row"><span class="anno-route-label">主线路</span><a class="anno-route-pill" href="https://ethereal.ac.cn"><span class="anno-dot"></span><span>ethereal.ac.cn</span></a><span class="anno-ping ping-loading" data-ping-host="ethereal.ac.cn">测速中</span><span class="anno-provider">Vercel</span></div><div class="anno-divider"></div><div class="anno-route-row"><span class="anno-route-label">备用线路</span><a class="anno-route-pill" href="//eo.ethereal.ac.cn"><span class="anno-dot"></span><span>eo.ethereal.ac.cn</span></a><span class="anno-ping ping-loading" data-ping-host="eo.ethereal.ac.cn">测速中</span><span class="anno-provider">EdgeOne</span></div></div><div class="anno-welcome" id="anno-welcome-box"><div class="anno-welcome-title">🎉 欢迎信息 🎉</div><div class="anno-welcome-line">来自 <strong id="anno-location">远方</strong> 的访客，<strong id="anno-greeting">你好</strong>，</div><div class="anno-welcome-line">现在是 <strong id="anno-now-time">--:--</strong>，IP地址：<strong id="anno-ip">获取中...</strong></div></div>'
   card_recent_post:
-    enable: true
+    enable: false
     # If set 0 will show all
     limit: 5
     # Sort: date / updated
@@ -320,7 +320,7 @@ aside:
     expand: none
     sort_order:
   card_tags:
-    enable: true
+    enable: false
     # If set 0 will show all
     limit: 40
     color: false
@@ -1067,6 +1067,7 @@ inject:
     - <script defer src="/js/cursor.js"></script> # 鼠标特效
     - <script async src="/js/title.js"></script> # 恶搞标题
     - <script defer data-pjax src="/js/announcement.js"></script> # 公告栏线路测速与欢迎信息
+    - <script defer data-pjax src="/js/apple-calendar.js"></script> # 苹果风日历与春节倒计时卡片
     # - <canvas id="snow"></canvas> # 雪花画布
     # - <script async src="/js/snow.js"></script> # 雪花特效
 

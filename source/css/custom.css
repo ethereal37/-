@@ -35,60 +35,26 @@
     -o-transform: scale(0.5);
   }
 
-/* 侧边栏个人信息卡片动态渐变色 */
+/* 侧边栏个人信息卡片：静态通透毛玻璃（与公告栏、网站信息统一） */
 #aside-content > .card-widget.card-info {
-  background: linear-gradient(
-    -45deg,
-    #e8d8b9,
-    #eccec5,
-    #a3e9eb,
-    #bdbdf0,
-    #eec1ea
-  );
-  box-shadow: 0 0 5px rgb(66, 68, 68);
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 24px rgba(31, 45, 61, 0.08);
   position: relative;
-  background-size: 400% 400%;
-  -webkit-animation: Gradient 10s ease infinite;
-  -moz-animation: Gradient 10s ease infinite;
-  animation: Gradient 10s ease infinite !important;
+  animation: none !important;
 }
-@-webkit-keyframes Gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-@-moz-keyframes Gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-@keyframes Gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+
+#aside-content > .card-widget.card-info .avatar-img {
+  box-shadow: 0 0 0 3px rgba(94, 166, 229, 0.28);
 }
 
 /* 黑夜模式适配 */
 [data-theme="dark"] #aside-content > .card-widget.card-info {
-  background: #191919ee;
+  background: rgba(24, 28, 36, 0.78) !important;
+  border: 1px solid rgba(140, 197, 245, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 /* 个人信息Follow me按钮 */
@@ -226,25 +192,74 @@ div#archive {
 [data-theme="dark"] #welcome-info {
   background: #212121;
 }
-/* 帧率检测 */
+/* 帧率检测：左下角极简毛玻璃胶囊（主题水蓝配色） */
 #fps {
   position: fixed;
-  /* 指定位置 */
-  right: 20px;
-  bottom: 1px;
-  z-index: 1919810;
+  left: 16px;
+  bottom: 16px;
+  z-index: 99;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.4;
+  user-select: none;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
+
+#fps:empty {
+  display: none;
+}
+
 [data-theme="light"] #fps {
-  background-color: rgba(255, 255, 255, 0.85);
-  backdrop-filter: var(--backdrop-filter);
-  padding: 4px;
-  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 4px 14px rgba(31, 45, 61, 0.12);
 }
+
 [data-theme="dark"] #fps {
-  background-color: rgba(0, 0, 0, 0.72);
-  backdrop-filter: var(--backdrop-filter);
-  padding: 4px;
-  border-radius: 4px;
+  background-color: rgba(24, 28, 36, 0.78);
+  border: 1px solid rgba(140, 197, 245, 0.18);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+#fps .fps-label {
+  font-size: 11.5px;
+  letter-spacing: 0.4px;
+  color: rgba(60, 72, 88, 0.65);
+}
+
+#fps .fps-num {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #2c3e50;
+}
+
+#fps .fps-dot {
+  color: rgba(60, 72, 88, 0.45);
+}
+
+#fps .fps-status {
+  font-weight: 600;
+  color: #5ea6e5;
+}
+
+[data-theme="dark"] #fps .fps-label,
+[data-theme="dark"] #fps .fps-dot {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+[data-theme="dark"] #fps .fps-num {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="dark"] #fps .fps-status {
+  color: #8cc5f5;
 }
 /* 头像呼吸灯 */
 [data-theme="light"] .avatar-img {
@@ -721,4 +736,709 @@ code,
 
 [data-theme="dark"] .card-webinfo .webinfo .webinfo-item:last-child {
   background: rgba(255, 255, 255, 0.04);
+}
+
+/* 侧边栏「公告」现代线路测速 + 欢迎信息卡片（芙宁娜水蓝风） */
+.card-announcement .item-headline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(94, 166, 229, 0.18);
+  font-weight: 600;
+}
+
+.card-announcement .item-headline i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(94, 166, 229, 0.15);
+  color: #5ea6e5 !important;
+  font-size: 14px;
+  animation: none !important;
+}
+
+/* 桌面端略微加宽右侧边栏，确保公告栏线路与右侧平台名同一行对齐 */
+@media screen and (min-width: 901px) {
+  .layout {
+    max-width: 1260px;
+  }
+  .layout > div:first-child:not(.recent-posts),
+  .layout > .recent-posts {
+    width: 70%;
+  }
+  #aside-content {
+    width: 30%;
+    padding-left: 15px;
+  }
+}
+
+.card-announcement .anno-routes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.card-announcement .anno-route-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.card-announcement .anno-route-label {
+  color: rgba(60, 72, 88, 0.72);
+  font-size: 12px;
+  width: 48px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.card-announcement .anno-route-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(94, 166, 229, 0.12);
+  border: 1px solid rgba(94, 166, 229, 0.35);
+  color: #2f6fa8 !important;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.card-announcement .anno-route-pill:hover {
+  transform: translateY(-1px);
+  background: rgba(94, 166, 229, 0.22);
+  border-color: #5ea6e5;
+}
+
+.card-announcement .anno-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5ea6e5;
+  flex-shrink: 0;
+}
+
+.card-announcement .anno-ping {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.card-announcement .anno-ping.ping-loading {
+  background: rgba(94, 166, 229, 0.1);
+  border: 1px solid rgba(94, 166, 229, 0.25);
+  color: #5ea6e5;
+}
+
+.card-announcement .anno-ping.ping-fast {
+  background: rgba(56, 161, 105, 0.12);
+  border: 1px solid rgba(56, 161, 105, 0.35);
+  color: #2f855a;
+}
+
+.card-announcement .anno-ping.ping-mid {
+  background: rgba(237, 137, 54, 0.12);
+  border: 1px solid rgba(237, 137, 54, 0.4);
+  color: #c05621;
+}
+
+.card-announcement .anno-ping.ping-slow {
+  background: rgba(229, 62, 62, 0.1);
+  border: 1px solid rgba(229, 62, 62, 0.35);
+  color: #c53030;
+}
+
+.card-announcement .anno-provider {
+  margin-left: auto;
+  text-align: right;
+  font-size: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: rgba(60, 72, 88, 0.55);
+}
+
+.card-announcement .anno-divider {
+  border-top: 1px dashed rgba(94, 166, 229, 0.28);
+  margin: 0;
+}
+
+.card-announcement .anno-welcome {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(94, 166, 229, 0.08);
+  border: 1px solid rgba(94, 166, 229, 0.26);
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: rgba(45, 55, 72, 0.88);
+}
+
+.card-announcement .anno-welcome-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(60, 72, 88, 0.65);
+  margin-bottom: 4px;
+}
+
+.card-announcement .anno-welcome strong {
+  color: #3178c6;
+  font-weight: 600;
+}
+
+.card-announcement .anno-route-badge {
+  display: inline-block;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  border: 1px dashed rgba(94, 166, 229, 0.55);
+  color: #3178c6;
+  background: rgba(255, 255, 255, 0.5);
+  line-height: 1.6;
+}
+
+/* 公告卡片暗色模式适配 */
+[data-theme="dark"] .card-announcement .item-headline {
+  border-bottom-color: rgba(140, 197, 245, 0.16);
+}
+
+[data-theme="dark"] .card-announcement .item-headline i {
+  background: rgba(140, 197, 245, 0.16);
+  color: #8cc5f5 !important;
+}
+
+[data-theme="dark"] .card-announcement .anno-route-label,
+[data-theme="dark"] .card-announcement .anno-provider,
+[data-theme="dark"] .card-announcement .anno-welcome-title {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+[data-theme="dark"] .card-announcement .anno-route-pill {
+  background: rgba(94, 166, 229, 0.15);
+  border-color: rgba(140, 197, 245, 0.35);
+  color: #93cdf7 !important;
+}
+
+[data-theme="dark"] .card-announcement .anno-ping.ping-fast {
+  color: #68d391;
+}
+
+[data-theme="dark"] .card-announcement .anno-ping.ping-mid {
+  color: #f6ad55;
+}
+
+[data-theme="dark"] .card-announcement .anno-ping.ping-slow {
+  color: #fc8181;
+}
+
+[data-theme="dark"] .card-announcement .anno-divider {
+  border-top-color: rgba(140, 197, 245, 0.2);
+}
+
+[data-theme="dark"] .card-announcement .anno-welcome {
+  background: rgba(94, 166, 229, 0.1);
+  border-color: rgba(140, 197, 245, 0.25);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] .card-announcement .anno-welcome strong,
+[data-theme="dark"] .card-announcement .anno-route-badge {
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .card-announcement .anno-route-badge {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(140, 197, 245, 0.4);
+}
+
+/* 侧边栏「苹果风日历」卡片（iOS / macOS Widget 风格 · 主题水蓝配色） */
+#aside-content .card-widget.card-apple-calendar {
+  padding: 18px 18px 16px !important;
+  margin-bottom: 20px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+#aside-content .card-widget.card-apple-calendar > .item-headline {
+  display: none !important;
+}
+
+.apple-cal {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.apple-cal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.apple-cal-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.apple-cal-month {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  color: #1d1d1f;
+  font-variant-numeric: tabular-nums;
+}
+
+.apple-cal-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #3d8bd4;
+  letter-spacing: 0.1px;
+}
+
+.apple-cal-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.apple-cal-today-btn {
+  height: 24px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(94, 166, 229, 0.14);
+  color: #3d8bd4;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 24px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease, opacity 0.18s ease;
+}
+
+.apple-cal-today-btn:hover {
+  background: rgba(94, 166, 229, 0.24);
+}
+
+.apple-cal-today-btn:active {
+  transform: scale(0.95);
+}
+
+.apple-cal-today-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.apple-cal-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(94, 166, 229, 0.1);
+  color: #3d8bd4;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.apple-cal-nav-btn:hover {
+  background: rgba(94, 166, 229, 0.22);
+  color: #2f6fa8;
+}
+
+.apple-cal-nav-btn:active {
+  transform: scale(0.92);
+}
+
+.apple-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.apple-cal-weekdays span {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(60, 60, 67, 0.65);
+  line-height: 22px;
+}
+
+.apple-cal-weekdays span.is-weekend {
+  color: rgba(60, 60, 67, 0.38);
+}
+
+.apple-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 3px;
+  column-gap: 2px;
+  text-align: center;
+}
+
+.apple-cal-day {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto;
+  padding: 0;
+  border: 1.5px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.apple-cal-day:hover {
+  background: rgba(94, 166, 229, 0.12);
+}
+
+.apple-cal-day:active {
+  transform: scale(0.92);
+}
+
+.apple-cal-day.is-weekend {
+  color: rgba(60, 60, 67, 0.52);
+}
+
+.apple-cal-day.is-other {
+  color: rgba(60, 60, 67, 0.24);
+}
+
+.apple-cal-day.is-selected:not(.is-today) {
+  background: rgba(94, 166, 229, 0.14);
+  border-color: rgba(94, 166, 229, 0.5);
+  color: #3d8bd4;
+  font-weight: 600;
+}
+
+.apple-cal-day.is-today {
+  background: linear-gradient(135deg, #6cb4f0 0%, #4a96de 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(94, 166, 229, 0.42);
+}
+
+.apple-cal-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(94, 166, 229, 0.18);
+}
+
+.apple-cal-footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.apple-cal-lunar {
+  color: rgba(29, 29, 31, 0.78);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apple-cal-progress-text {
+  color: rgba(60, 60, 67, 0.58);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.apple-cal-progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(94, 166, 229, 0.15);
+  overflow: hidden;
+}
+
+.apple-cal-progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8cc5f5 0%, #4a96de 100%);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 苹果风日历暗色模式适配 */
+[data-theme="dark"] .apple-cal-month {
+  color: #f5f5f7;
+}
+
+[data-theme="dark"] .apple-cal-subtitle {
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .apple-cal-today-btn {
+  background: rgba(140, 197, 245, 0.18);
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .apple-cal-today-btn:hover {
+  background: rgba(140, 197, 245, 0.28);
+}
+
+[data-theme="dark"] .apple-cal-nav-btn {
+  background: rgba(140, 197, 245, 0.12);
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .apple-cal-nav-btn:hover {
+  background: rgba(140, 197, 245, 0.22);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .apple-cal-weekdays span {
+  color: rgba(235, 235, 245, 0.62);
+}
+
+[data-theme="dark"] .apple-cal-weekdays span.is-weekend {
+  color: rgba(235, 235, 245, 0.35);
+}
+
+[data-theme="dark"] .apple-cal-day {
+  color: #f5f5f7;
+}
+
+[data-theme="dark"] .apple-cal-day:hover {
+  background: rgba(140, 197, 245, 0.14);
+}
+
+[data-theme="dark"] .apple-cal-day.is-weekend {
+  color: rgba(235, 235, 245, 0.52);
+}
+
+[data-theme="dark"] .apple-cal-day.is-other {
+  color: rgba(235, 235, 245, 0.22);
+}
+
+[data-theme="dark"] .apple-cal-day.is-selected:not(.is-today) {
+  background: rgba(140, 197, 245, 0.18);
+  border-color: rgba(140, 197, 245, 0.5);
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .apple-cal-day.is-today {
+  background: linear-gradient(135deg, #6cb4f0 0%, #3d8bd4 100%) !important;
+  box-shadow: 0 3px 10px rgba(94, 166, 229, 0.45);
+}
+
+[data-theme="dark"] .apple-cal-footer {
+  border-top-color: rgba(140, 197, 245, 0.16);
+}
+
+[data-theme="dark"] .apple-cal-lunar {
+  color: rgba(245, 245, 247, 0.84);
+}
+
+[data-theme="dark"] .apple-cal-progress-text {
+  color: rgba(235, 235, 245, 0.55);
+}
+
+[data-theme="dark"] .apple-cal-progress-track {
+  background: rgba(140, 197, 245, 0.14);
+}
+
+[data-theme="dark"] .apple-cal-progress-fill {
+  background: linear-gradient(90deg, #5ea6e5 0%, #8cc5f5 100%);
+}
+
+/* 侧边栏「春节倒计时」卡片（主题水蓝玻璃风） */
+#aside-content .card-widget.card-spring-countdown {
+  padding: 18px 18px !important;
+  margin-bottom: 20px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+#aside-content .card-widget.card-spring-countdown > .item-headline {
+  display: none !important;
+}
+
+.spring-cd {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.spring-cd-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.spring-cd-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1d1d1f;
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+}
+
+.spring-cd-days {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 4px 0 3px;
+  color: #3d8bd4;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+}
+
+.spring-cd-date {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(60, 60, 67, 0.56);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.spring-cd-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spring-cd-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spring-cd-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(29, 29, 31, 0.8);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.spring-cd-bar {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(94, 166, 229, 0.12);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.spring-cd-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  border-radius: 7px;
+  background: linear-gradient(90deg, rgba(140, 197, 245, 0.45) 0%, rgba(94, 166, 229, 0.55) 100%);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.spring-cd-bar-pct,
+.spring-cd-bar-rem {
+  position: relative;
+  z-index: 1;
+  font-size: 11.5px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.spring-cd-bar-pct {
+  font-weight: 700;
+  color: #2c6fb3;
+}
+
+.spring-cd-bar-rem {
+  font-weight: 500;
+  color: rgba(45, 55, 72, 0.72);
+}
+
+/* 春节倒计时暗色模式适配 */
+[data-theme="dark"] .spring-cd-title {
+  color: #f5f5f7;
+}
+
+[data-theme="dark"] .spring-cd-days {
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .spring-cd-date {
+  color: rgba(235, 235, 245, 0.52);
+}
+
+[data-theme="dark"] .spring-cd-label {
+  color: rgba(245, 245, 247, 0.82);
+}
+
+[data-theme="dark"] .spring-cd-bar {
+  background: rgba(140, 197, 245, 0.12);
+}
+
+[data-theme="dark"] .spring-cd-bar-fill {
+  background: linear-gradient(90deg, rgba(94, 166, 229, 0.35) 0%, rgba(140, 197, 245, 0.48) 100%);
+}
+
+[data-theme="dark"] .spring-cd-bar-pct {
+  color: #b5ddff;
+}
+
+[data-theme="dark"] .spring-cd-bar-rem {
+  color: rgba(235, 235, 245, 0.75);
 }
