@@ -3,7 +3,7 @@ title: MySQL的一些命令
 date: 2025-02-18 22:05:00
 tags: MySQL
 top_img: transparent
-cover: https://tuchuang.voooe.cn/images/2025/11/17/mysql.png
+cover: /img/posts/mysql-0e880a55.webp
 copyright_info: 此文章版权归Ethereal所有，如有转载，请注明来自原作者
 categories:
   - 技术
@@ -61,20 +61,18 @@ Query OK, 1 row affected (0.01 sec)
 **Q**: **JetBrains全家桶里也有DataGrip(数据库管理工具)**  
 **站长**:  **DataGrip我也用过，但里面都是图形化界面，我想初学者还是从敲命令一步一步来吧。**  
 **1、** 打开浏览器，搜索[Navicat官网](https://www.navicat.com.cn/)，在最上面导航栏那处找到-**产品**-这个选项，点击，在那么多的Navicat版本里我们一直往下划，找到**Navicat Premium Lite**这一介绍，对就是这里，然后选择这里的Navicat下载。  
-**2、** 安装包下好，安装好，之后还会让你注册一个账号，不会太久的。全部弄完来到Navicat的页面-->![-2025-03-11-201918.png](https://tuchuang.voooe.cn/images/2025/03/11/-2025-03-11-201918.png)
+**2、** 安装包下好，安装好，之后还会让你注册一个账号，不会太久的。全部弄完来到Navicat的页面。
 这里有一个我先前就弄好的，所以我们重新连接之前配置好的数据库。  
 **3、** 点击上面一行第一个的**连接**，在出现的页面中勾选MySQL方框，选择MySQL图标。
-![-2025-03-11-202010.png](https://tuchuang.voooe.cn/images/2025/03/11/-2025-03-11-202010.png)  
 **4、** 连接名称随你，哪个密码就是你最开始配置MySQL的root的密码。  
 **5、** 点击最下面的测试连接，没有红色报错就是测试成功。 
 # 数据库的操作
 ## 创建数据库
-在Navicat里创建第一个数据库，首先新建查询，点击**连接**旁边的**新建查询**，下面会出现**无标题-查询**。![-2025-04-13-204423.png](https://tuchuang.voooe.cn/images/2025/04/13/-2025-04-13-204423.png)
+在Navicat里创建第一个数据库，首先新建查询，点击**连接**旁边的**新建查询**，下面会出现**无标题-查询**。
 输入：
 ```MySQL
 create database <数据库名字>;   
 ```
-![02.png](https://tuchuang.voooe.cn/images/2025/04/13/02.png)
 出现ok就表示创建名为mysql01的数据库成功，在左边的一列也就是xxx(你自己的命名)的sql右键点击最下面的刷新，此时会出现刚刚建好的数据库  
 ## 使用数据库
 用来切换数据库
@@ -90,7 +88,6 @@ DROP DATABASE <数据库>;
 show TABLES;
 ```
 先选择要查询的数据库，然后再执行命令
-![03.png](https://tuchuang.voooe.cn/images/2025/04/13/03.png)
 # 数据表的操作
 ## 表的创建
 ```mysql
@@ -383,37 +380,30 @@ concat : 字符串拼接
 ```mysql
 select concat('Hello' , ' MySQL');
 ```
-![594b9e78de18d7263649cd42be4f0074.png](https://tuchuang.voooe.cn/images/2025/05/07/594b9e78de18d7263649cd42be4f0074.png)  
 lower : 全部转小写
 ```mysql
 select lower('HELLo');
 ```
-![-2025-05-07-142106.png](https://tuchuang.voooe.cn/images/2025/05/07/-2025-05-07-142106.png)  
 upper : 全部转大写
 ```mysql
 select upper('Hello');
 ```
-![c93e7747edbbe240a6449a05215f9ea7.png](https://tuchuang.voooe.cn/images/2025/05/07/c93e7747edbbe240a6449a05215f9ea7.png)  
 lpad : 左填充
 ```mysql
 select LPAD('01',5,'-');
 ```
-![7ccd2d36b8075965b3da4709529aa136.png](https://tuchuang.voooe.cn/images/2025/05/07/7ccd2d36b8075965b3da4709529aa136.png)  
 rpad : 右填充
 ```mysql
 select rpad('01', 5, '-');
 ```
-![1b43757e37234e826ed49a0931ffdc6d.png](https://tuchuang.voooe.cn/images/2025/05/07/1b43757e37234e826ed49a0931ffdc6d.png)  
 trim : 去除空格
 ```mysql
 select TRIM('   我爱中国   ');
 ```
-![0fb06842791dd8082e0f00b54f81d455.png](https://tuchuang.voooe.cn/images/2025/05/07/0fb06842791dd8082e0f00b54f81d455.png)  
- substring : 截取子字符串
- ```mysql
+substring : 截取子字符串
+```mysql
 select substring('Hello MySQL',1,5);
 ```
-![db36bb51be9365d7b2ab2796e062737a.png](https://tuchuang.voooe.cn/images/2025/05/07/db36bb51be9365d7b2ab2796e062737a.png)  
 
 ### 数值函数
 
@@ -421,7 +411,4 @@ select substring('Hello MySQL',1,5);
 
 ### 流程函数
 
-
-
-![159c811a2714c9bcc085c790885d65b2.gif](https://tuchuang.voooe.cn/images/2025/01/01/159c811a2714c9bcc085c790885d65b2.gif)
 {% note info modern %}未完待续{% endnote %}

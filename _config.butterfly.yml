@@ -11,7 +11,7 @@
 
 nav:
   # Navigation bar logo image
-  logo: https://tuchuang.voooe.cn/images/2025/11/17/logo.jpg
+  logo: /img/posts/logo-4d39ff2e.webp
   display_title: true
   # Whether to fix navigation bar
   fixed: false
@@ -59,7 +59,7 @@ social:
 # Image Settings
 # --------------------------------------
 
-favicon: https://tuchuang.voooe.cn/images/2025/11/17/logo.jpg
+favicon: /img/posts/logo-4d39ff2e.webp
 
 avatar:
   img: /img/jojo.jpeg
@@ -98,7 +98,7 @@ footer_img: transparent
 
 # Website Background
 # Can set it to color or image url
-background: /img/芙宁娜.png
+background: /img/芙宁娜.webp
 
 cover:
   # Disable the cover or not

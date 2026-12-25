@@ -3,7 +3,7 @@ title: 为什么要从Zeabur换到Vercel?
 date: 2025-01-05 19:10:00
 tags: 技术
 top_img: transparent
-cover: https://tuchuang.voooe.cn/images/2025/11/17/Vercelzeabur.png
+cover: /img/posts/Vercelzeabur-0ed0ddb1.webp
 copyright_info: 此文章版权归Ethereal所有，如有转载，请注明来自原作者
 categories:
   - 技术

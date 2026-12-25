@@ -3,7 +3,7 @@ title: Python基础
 date: 2025-01-09 17:48:00
 tags: 编程
 top_img: transparent
-cover: https://tuchuang.voooe.cn/images/2025/11/17/14.webp
+cover: /img/posts/14-7595aaad.webp
 copyright_info: 此文章版权归Ethereal所有，如有转载，请注明来自原作者
 categories:
   - 编程

@@ -55,12 +55,12 @@
     - name: 莉斯坦ACG
       link: https://www.limulu.moe/
       avatar: https://r2.limulu.moe/2025/01/homelogo.png
-      descer: 一个简洁美观人性化的ACG资源站
+      descr: 一个简洁美观人性化的ACG资源站
     - name: yiiko
       link: https://blog.yik.at/
       avatar: https://blog.yik.at/static/img/avatar.png
       descr: 梦想成为庄稼地里的读书人.....
-      screenshot: https://blog.yik.at/static/img/screenshot.png
+      siteshot: https://blog.yik.at/static/img/screenshot.png
       rss: https://blog.yik.at/atom.xml
       sitemap: https://blog.yik.at/sitemap.xml
     - name: Mo的记事簿

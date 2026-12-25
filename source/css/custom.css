@@ -475,9 +475,10 @@ div#archive {
 
 #site-runtime {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.9);
   text-align: center;
-  margin-top: 10px;
+  margin-top: 8px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
 #site-runtime strong {
@@ -486,28 +487,31 @@ div#archive {
 
 #voyager-distance {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.9);
   text-align: center;
-  margin-top: 20px;
+  margin-top: 6px;
 }
 
 #voyager-distance strong {
   color: #8cc5f5;
 }
 #workboard {
-  font-size: 15px; /* 字号 */
-  font-weight: 400; /* 正常字重 */
-  color: rgba(255, 255, 255, 0.85); /* 文字颜色 */
-  text-align: center; /* 居中对齐 */
-  margin-top: 20px; /* 上边距 */
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  margin-top: 6px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 #workboard strong {
   color: #8cc5f5;
   font-weight: 700;
 }
 #workboard img {
-  width: 150px;
-  margin-bottom: 10px;
+  width: auto;
+  height: 20px;
+  margin: 0 auto 6px;
+  display: block;
 }
 #workboard .fas {
   color: #8cc5f5;
@@ -530,4 +534,10 @@ pre,
 code,
 .highlight {
   font-family: consolas, Menlo, "PingFang SC", "Microsoft YaHei", monospace;
+}
+
+/* 樱花画布置于背景之上、卡片之下，不遮挡文字和按钮 */
+#canvas_sakura {
+  z-index: -1 !important;
+  pointer-events: none !important;
 }

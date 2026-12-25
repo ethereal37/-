@@ -3,7 +3,7 @@ title: markdown语法
 date: 2025-02-17 18:23:00
 tags: Markdown
 top_img: transparent
-cover: https://tuchuang.voooe.cn/images/2025/11/17/35.jpg
+cover: /img/posts/35-b848fb0b.webp
 copyright_info: 此文章版权归Ethereal所有，如有转载，请注明来自原作者
 categories:
   - 技术

@@ -3,7 +3,7 @@ title: 用AI生成图像
 date: 2025-05-07 22:16:22
 permalink: /2025/05/07/
 top_img: transparent
-cover: https://tuchuang.voooe.cn/images/2025/11/17/46.jpg
+cover: /img/posts/46-f11d3ed5.webp
 tags: 
     - 技术
     - AI图像生成
@@ -16,13 +16,13 @@ categories:
 > 模板：请你画一张极其平凡无奇的iPhone自拍照，没有明确的主体或构图感：就像是随手一拍的快照。照片略带运动模糊，阳光或店内灯光不均导致轻微曝光过度。角度尴尬、构图混乱，整体呈现出一种刻意的平庸感：就像是从口袋里拿手机时不小心拍到的一张自拍。主角是__，晚上，旁边是上海外滩还有东方明珠。注意应是《__》中的__动漫人物形象，背景为真实世界图片  
 
 试了一下，怎么说呢，大抵是第一次这样用，能生成但给我生成了真人图像。说明还是要训练的  
-[![但是真人的](https://tuchuang.voooe.cn/images/2025/12/20/ChatGPT-Image-20251220-11_57_16.md.png)]
+[![但是真人的](/img/posts/ChatGPT-Image-20251220-11_57_16-0fead3a1.webp)]
 然后给它提示了一下是动漫人物，让它重新生成了一下，反正比第一次有进步，有猫耳的阿梓喵可爱捏！  
-[![阿梓喵可爱呢！](https://tuchuang.voooe.cn/images/2025/12/20/ChatGPT-Image-20251220-12_54_37.md.png)]  
+[![阿梓喵可爱呢！](/img/posts/ChatGPT-Image-20251220-12_54_37-6637497b.webp)]  
 可恶啊，一天只能让我免费使用五次。(这是前几天的事了)
 到了今天晚上，再次打开chat-gpt在左侧有了更新，我*，是Sora，好奇的点进去，输入用户生日和昵称，网页真是高级。  
 可我发现，我用不了视频生成，可能我还不是内测人员吧🥲，但是那里面的图像生成是能用的，于是又想起了那次的阿梓喵的图像，想要试了。
 再次输入那个模板，给出的效果明显要好。  
 另外我还生成了唯的，还有她们几个的合照。不错，都好看。
-[![ai1.md.jpg](https://tuchuang.voooe.cn/images/2025/12/20/ai1.md.jpg)]
-[![ai3.md.jpg](https://tuchuang.voooe.cn/images/2025/12/20/ai3.md.jpg)]
+[![ai1.md.jpg](/img/posts/ai1-c9a4be87.webp)]
+[![ai3.md.jpg](/img/posts/ai3-05721142.webp)]
