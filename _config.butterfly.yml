@@ -1078,14 +1078,14 @@ CDN:
   # Note: Dev version can only use 'local' for internal scripts
   # Note: When setting third-party scripts to 'local', you need to install hexo-butterfly-extjs
   internal_provider: local
-  third_party_provider: cdnjs
+  third_party_provider: custom
 
   # Add version number to url, true or false
   version: false
 
   # Custom format
   # For example: https://cdn.staticfile.org/${cdnjs_name}/${version}/${min_cdnjs_file}
-  custom_format:
+  custom_format: https://registry.npmmirror.com/${name}/${version}/files/${file}
 # envelope_comment
 # see https://akilar.top/posts/e2d3c450/
 envelope_comment:
