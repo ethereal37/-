@@ -267,7 +267,7 @@ footer:
   owner:
     enable: true
     since: 2024
-  custom_text: <a href="https://icp.gov.moe/?keyword=20250624" target="_blank">萌ICP备20250624号</a>
+  custom_text: <a href="https://icp.gov.moe/20250624.html" target="_blank">萌ICP备20250624号</a>
   # Copyright of theme and framework
   copyright: false
 
