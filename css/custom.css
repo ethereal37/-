@@ -541,3 +541,52 @@ code,
   z-index: -1 !important;
   pointer-events: none !important;
 }
+
+/* 页脚 Shields 风格技术栈徽章（纯 CSS，0 外链请求） */
+.footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#footer-wrap .footer-badge {
+  display: inline-flex;
+  align-items: stretch;
+  font-size: 12px;
+  line-height: 1.5;
+  border-radius: 4px !important;
+  overflow: hidden;
+  text-decoration: none !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+#footer-wrap .footer-badge:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+.footer-badge .badge-subject {
+  background: #4b4f56;
+  color: #ffffff;
+  padding: 2px 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.footer-badge .badge-value {
+  color: #ffffff;
+  padding: 2px 8px;
+  font-weight: 500;
+}
+
+.footer-badge .badge-blue { background: #1e88e5; }
+.footer-badge .badge-purple { background: #7e57c2; }
+.footer-badge .badge-green { background: #43a047; }
+.footer-badge .badge-cyan { background: #0097a7; }
+.footer-badge .badge-orange { background: #e68a00; }
+.footer-badge .badge-pink { background: #c2185b; }
