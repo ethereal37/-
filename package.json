@@ -6,7 +6,9 @@
     "build": "hexo generate",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
-    "server": "hexo server"
+    "server": "hexo server",
+    "sync:bitiful": "node tools/sync-bitiful.js",
+    "release": "npm run build && npm run sync:bitiful && npm run deploy"
   },
   "hexo": {
     "version": "7.3.0"

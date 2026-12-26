@@ -98,6 +98,17 @@ ignore:
 ## Themes: https://hexo.io/themes/
 theme: butterfly
 
+# 缤纷云（Bitiful）国内静态资源加速
+# 1. 先运行 npm run sync:bitiful 将 public/img、css、js 同步到缤纷云
+# 2. 同步成功后把 enable 改为 true，再执行 npm run build && npm run deploy
+bitiful_cdn:
+  enable: true
+  origin: https://ethereal-blog.s3.bitiful.net
+  paths:
+    - /img/
+    - /css/
+    - /js/
+
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
