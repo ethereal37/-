@@ -234,7 +234,6 @@
     [2039, 1, 24],
     [2040, 2, 12]
   ];
-  var springTimerId = null;
 
   function pad2(n) {
     return String(n).padStart(2, "0");
@@ -332,8 +331,10 @@
   function initAllWidgets() {
     initAppleCalendar();
     renderSpringCountdown();
-    if (springTimerId) clearInterval(springTimerId);
-    springTimerId = setInterval(renderSpringCountdown, 60000);
+    if (window.__springCountdownTimerId) {
+      clearInterval(window.__springCountdownTimerId);
+    }
+    window.__springCountdownTimerId = setInterval(renderSpringCountdown, 60000);
   }
 
   if (document.readyState === "loading") {
@@ -341,5 +342,8 @@
   } else {
     initAllWidgets();
   }
-  document.addEventListener("pjax:complete", initAllWidgets);
+  if (!window.__appleCalendarPjaxBound) {
+    window.__appleCalendarPjaxBound = true;
+    document.addEventListener("pjax:complete", initAllWidgets);
+  }
 })();
