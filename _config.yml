@@ -106,8 +106,6 @@ bitiful_cdn:
   origin: https://ethereal-blog.s3.bitiful.net
   paths:
     - /img/
-    - /css/
-    - /js/
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
