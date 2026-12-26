@@ -1,12 +1,12 @@
 "use strict";
 
 /**
- * Hexo 缤纷云（Bitiful）静态资源加速插件
- * - 本地预览（hexo server）自动跳过，避免影响调试
- * - 通过 _config.yml 中 bitiful_cdn.enable 一键开关，随时可无损回退到本地资源
+ * Hexo 静态图片加速插件（EdgeOne 节点）
+ * - 本地预览（hexo server）自动跳过，不影响调试
+ * - 通过 _config.yml 中 asset_cdn.enable 一键开关，随时可回退本地相对路径
  */
 hexo.extend.filter.register("after_render:html", function (html) {
-  const cfg = hexo.config.bitiful_cdn;
+  const cfg = hexo.config.asset_cdn;
   if (!cfg || !cfg.enable || !cfg.origin) return html;
 
   const cmd = hexo.env && hexo.env.cmd;
@@ -22,13 +22,13 @@ hexo.extend.filter.register("after_render:html", function (html) {
 
   if (!prefixPattern) return html;
 
-  // 1. 注入 preconnect，提前完成 DNS + TLS 握手
+  // 1. 注入 preconnect，提前建立 DNS + TLS 连接
   const preconnectTag = `<link rel="preconnect" href="${origin}" crossorigin>`;
   if (!html.includes(preconnectTag) && html.includes("</head>")) {
     html = html.replace("</head>", `${preconnectTag}</head>`);
   }
 
-  // 2. 重写 HTML 属性中的站内静态资源路径（src / data-lazy-src / data-src / href）
+  // 2. 重写 HTML 属性中的静态资源路径（src / data-lazy-src / data-src / href）
   const attrRegex = new RegExp(
     `(\\b(?:src|data-lazy-src|data-src|href)\\s*=\\s*["'])(/(?:${prefixPattern})/[^"'<>\\s]+)(["'])`,
     "gi"
@@ -46,7 +46,7 @@ hexo.extend.filter.register("after_render:html", function (html) {
 });
 
 hexo.extend.filter.register("after_render:css", function (css) {
-  const cfg = hexo.config.bitiful_cdn;
+  const cfg = hexo.config.asset_cdn;
   if (!cfg || !cfg.enable || !cfg.origin) return css;
 
   const cmd = hexo.env && hexo.env.cmd;

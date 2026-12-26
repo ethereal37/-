@@ -94,8 +94,8 @@ type: "about"
           <span class="arch-item-text">主线路 <code>ethereal.ac.cn</code>（Vercel）与备用线路 <code>eo.ethereal.ac.cn</code>（EdgeOne）双线并存</span>
         </div>
         <div class="arch-stack-item">
-          <span class="arch-pill is-primary">缤纷云 Bitiful S3</span>
-          <span class="arch-item-text">国内免备案高速对象存储，承载全站 <code>/img</code>、<code>/css</code>、<code>/js</code> 静态资源并配合本地零依赖脚本增量同步</span>
+          <span class="arch-pill is-primary">EdgeOne 图床分发 + SW 缓存</span>
+          <span class="arch-item-text">全站 <code>/img</code> 自动指向 <code>eo.ethereal.ac.cn</code> 边缘节点，配合轻量 Service Worker 实现缓存瞬开与双线容灾回退</span>
         </div>
         <div class="arch-stack-item">
           <span class="arch-pill">Cloudflare DNS</span>
