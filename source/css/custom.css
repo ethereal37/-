@@ -1653,3 +1653,384 @@ code,
 [data-theme="dark"] #post .post-copyright .post-copyright-cc-info a.icon {
   color: #8cc5f5 !important;
 }
+
+/* 关于我页面「技术栈 & 架构」仿分层卡片模块（芙宁娜水蓝玻璃风） */
+.about-arch {
+  margin-top: 28px;
+  padding: 24px 22px 22px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(238, 247, 255, 0.8) 100%);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(94, 166, 229, 0.28);
+  box-shadow: 0 10px 28px rgba(31, 45, 61, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.about-arch-header {
+  margin-bottom: 18px;
+}
+
+.about-arch-eyebrow {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(94, 166, 229, 0.14);
+  border: 1px solid rgba(94, 166, 229, 0.28);
+  color: #3178c6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  margin-bottom: 8px;
+}
+
+#article-container .about-arch .about-arch-title {
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1d1d1f;
+  line-height: 1.3;
+}
+
+#article-container .about-arch .about-arch-title::before {
+  display: none !important;
+}
+
+.about-arch-desc {
+  margin: 0 !important;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(45, 55, 72, 0.76);
+}
+
+/* 顶部核心数据指标条 */
+.about-arch-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.about-arch-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(94, 166, 229, 0.22);
+  box-shadow: 0 4px 12px rgba(94, 166, 229, 0.06);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.about-arch-metric:hover {
+  transform: translateY(-2px);
+  border-color: rgba(94, 166, 229, 0.48);
+  box-shadow: 0 8px 18px rgba(94, 166, 229, 0.14);
+}
+
+.about-arch-metric .metric-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(60, 72, 88, 0.68);
+}
+
+.about-arch-metric .metric-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2463a6;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.about-arch-metric .metric-arrow {
+  color: #5ea6e5;
+  font-weight: 700;
+}
+
+.about-arch-metric .metric-badge {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(94, 166, 229, 0.14);
+  color: #3178c6;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 仿分层卡片堆叠容器 */
+.about-arch-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.arch-layer-card {
+  position: relative;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(94, 166, 229, 0.24);
+  box-shadow: 0 6px 18px rgba(31, 45, 61, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.arch-layer-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #8cc5f5 0%, #4a96de 100%);
+}
+
+.arch-layer-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(94, 166, 229, 0.5);
+  box-shadow: 0 10px 24px rgba(94, 166, 229, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.arch-layer-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 11px;
+  margin-bottom: 11px;
+  border-bottom: 1px dashed rgba(94, 166, 229, 0.24);
+}
+
+.arch-layer-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6cb4f0 0%, #3d8bd4 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(94, 166, 229, 0.35);
+}
+
+.arch-layer-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#article-container .about-arch .arch-layer-name {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1d1d1f;
+  line-height: 1.3;
+}
+
+#article-container .about-arch .arch-layer-name::before {
+  display: none !important;
+}
+
+.arch-layer-sub {
+  font-size: 11.5px;
+  color: rgba(60, 72, 88, 0.58);
+  line-height: 1.3;
+}
+
+.arch-layer-tag {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(94, 166, 229, 0.12);
+  border: 1px solid rgba(94, 166, 229, 0.25);
+  color: #3178c6;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.arch-layer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arch-stack-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(45, 55, 72, 0.88);
+}
+
+.arch-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: rgba(94, 166, 229, 0.11);
+  border: 1px solid rgba(94, 166, 229, 0.26);
+  color: #2f6fa8;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.arch-pill.is-primary {
+  background: linear-gradient(135deg, rgba(108, 180, 240, 0.22) 0%, rgba(74, 150, 222, 0.18) 100%);
+  border-color: rgba(94, 166, 229, 0.45);
+  color: #215d99;
+}
+
+.arch-item-text {
+  min-width: 0;
+}
+
+.arch-item-text strong {
+  color: #2463a6;
+}
+
+.arch-item-text code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(94, 166, 229, 0.12);
+  color: #2c6fb3;
+  font-size: 12px;
+}
+
+/* 响应式适配 */
+@media screen and (max-width: 900px) {
+  .about-arch-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .about-arch {
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+
+  .about-arch-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-layer-card {
+    padding: 14px 14px 14px 16px;
+  }
+
+  .arch-stack-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+/* 「技术栈 & 架构」暗色模式适配 */
+[data-theme="dark"] .about-arch {
+  background: linear-gradient(145deg, rgba(24, 30, 42, 0.86) 0%, rgba(19, 25, 36, 0.8) 100%);
+  border-color: rgba(140, 197, 245, 0.2);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .about-arch-eyebrow {
+  background: rgba(140, 197, 245, 0.14);
+  border-color: rgba(140, 197, 245, 0.28);
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] #article-container .about-arch .about-arch-title,
+[data-theme="dark"] #article-container .about-arch .arch-layer-name {
+  color: #f5f5f7;
+}
+
+[data-theme="dark"] .about-arch-desc,
+[data-theme="dark"] .arch-layer-sub {
+  color: rgba(235, 235, 245, 0.64);
+}
+
+[data-theme="dark"] .about-arch-metric {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(140, 197, 245, 0.16);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="dark"] .about-arch-metric:hover {
+  border-color: rgba(140, 197, 245, 0.42);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .about-arch-metric .metric-label {
+  color: rgba(235, 235, 245, 0.62);
+}
+
+[data-theme="dark"] .about-arch-metric .metric-value {
+  color: #b5ddff;
+}
+
+[data-theme="dark"] .about-arch-metric .metric-arrow {
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .about-arch-metric .metric-badge {
+  background: rgba(140, 197, 245, 0.15);
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .arch-layer-card {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(140, 197, 245, 0.16);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .arch-layer-card:hover {
+  border-color: rgba(140, 197, 245, 0.42);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .arch-layer-head {
+  border-bottom-color: rgba(140, 197, 245, 0.18);
+}
+
+[data-theme="dark"] .arch-layer-tag {
+  background: rgba(140, 197, 245, 0.14);
+  border-color: rgba(140, 197, 245, 0.25);
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .arch-stack-item {
+  color: rgba(245, 245, 247, 0.84);
+}
+
+[data-theme="dark"] .arch-pill {
+  background: rgba(140, 197, 245, 0.12);
+  border-color: rgba(140, 197, 245, 0.24);
+  color: #93cdf7;
+}
+
+[data-theme="dark"] .arch-pill.is-primary {
+  background: linear-gradient(135deg, rgba(94, 166, 229, 0.26) 0%, rgba(140, 197, 245, 0.18) 100%);
+  border-color: rgba(140, 197, 245, 0.45);
+  color: #c2e3ff;
+}
+
+[data-theme="dark"] .arch-item-text strong {
+  color: #8cc5f5;
+}
+
+[data-theme="dark"] .arch-item-text code {
+  background: rgba(140, 197, 245, 0.14);
+  color: #93cdf7;
+}
