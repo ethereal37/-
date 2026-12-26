@@ -1049,23 +1049,23 @@ css_prefix: true
 # Insert the code to head (before '</head>' tag) and the bottom (before '</body>' tag)
 inject:
   head:
+    - <link rel="preconnect" href="https://registry.npmmirror.com" crossorigin>
+    - <link rel="dns-prefetch" href="https://twikoo.ethereal.ac.cn">
     - <link rel="stylesheet" href="/css/cat.css">
     - <link rel="stylesheet" href="/css/progress_bar.css" media="defer" onload="this.media='all'">
     - <link rel="stylesheet" href="/css/custom.css">
   bottom:
   # 樱花飘落效果
-    - <script async src="https://npm.elemecdn.com/tzy-blog/lib/js/other/sakura.js"></script>
-    - <script src="https://cdn.staticfile.org/jquery/3.6.3/jquery.min.js"></script> # jQuery (cat.js 依赖)
+    - <script defer src="https://registry.npmmirror.com/tzy-blog/latest/files/lib/js/other/sakura.js"></script>
     # - <script async data-pjax src="/js/txmap.js"></script> # 腾讯位置API
     - <span id="fps"></span> # 帧率检测
-    - <script async src="/js/fps.js"></script> # 帧率检测
-    - <script defer type="text/javascript" src="https://cdn1.tianli0.top/npm/sweetalert2@8.19.0/dist/sweetalert2.all.js"></script> # 节日弹窗依赖
+    - <script defer src="/js/fps.js"></script> # 帧率检测
     - <script defer src="/js/lunar.js"></script> # 农历计算
-    - <script defer src="/js/day.js"></script> # 节日弹窗
-    - <script defer data-pjax src="/js/cat.js"></script>
-    - <script async src="//npm.elemecdn.com/pace-js@1.2.4/pace.min.js"></script>
+    - <script defer src="/js/day.js"></script> # 节日弹窗（仅节日按需加载 SweetAlert2）
+    - <script defer data-pjax src="/js/cat.js"></script> # 挂件滚动条（纯原生 JS，无需 jQuery）
+    - <script defer src="https://registry.npmmirror.com/pace-js/1.2.4/files/pace.min.js"></script>
     - <script defer src="/js/cursor.js"></script> # 鼠标特效
-    - <script async src="/js/title.js"></script> # 恶搞标题
+    - <script defer src="/js/title.js"></script> # 恶搞标题
     - <script defer data-pjax src="/js/announcement.js"></script> # 公告栏线路测速与欢迎信息
     - <script defer data-pjax src="/js/apple-calendar.js"></script> # 苹果风日历与春节倒计时卡片
     # - <canvas id="snow"></canvas> # 雪花画布

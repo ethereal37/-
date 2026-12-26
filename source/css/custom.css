@@ -531,18 +531,10 @@ div#archive {
 #workboard .fas {
   color: #8cc5f5;
 }
-@font-face {
-  font-family: 'tzy';
-  /* 字体名自定义即可 */
-  /* src: url('https://cdn.jsdelivr.net/gh/tzy13755126023/BLOG_SOURCE/font/ZhuZiAWan.woff2'); */
-  src: url('https://npm.elemecdn.com/ethan4116-blog/lib/font/ZhuZiAWan.ttf');
-  /* 字体文件路径 */
-  font-display: swap;
-}
-
+/* 移除外链未压缩大体积 .ttf 字体，改用系统原生高清字体栈以大幅提升首屏速度 */
 body,
 .gitcalendar {
-  font-family: tzy, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", sans-serif;
 }
 
 pre,
