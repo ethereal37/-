@@ -1648,7 +1648,7 @@ code,
 
 /* 关于我页面「技术栈 & 架构」仿分层卡片模块（芙宁娜水蓝玻璃风） */
 .about-arch {
-  margin-top: 28px;
+  margin: 4px 0 28px;
   padding: 24px 22px 22px;
   border-radius: 20px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(238, 247, 255, 0.8) 100%);
