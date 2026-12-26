@@ -138,6 +138,9 @@ magnet:
     - name: 编程
       display_name: Etherealの编程学习
       icon: 💻
+    - name: 数学
+      display_name: Etherealの数学笔记
+      icon: 📕
   color_setting:
     text_color: black
     text_hover_color: "#10283d"
