@@ -80,14 +80,15 @@
   }
 
   function showToast(reason) {
-    if (document.getElementById("anti-crawler-toast")) return;
+    var existing = document.getElementById("anti-crawler-toast");
+    if (existing) existing.remove();
     var isDark = document.documentElement.getAttribute("data-theme") === "dark";
     var box = document.createElement("div");
     box.id = "anti-crawler-toast";
     box.style.cssText = [
       "position:fixed",
-      "right:20px",
-      "bottom:24px",
+      "left:20px",
+      "top:24px",
       "z-index:99999",
       "max-width:300px",
       "padding:14px 16px",
@@ -133,8 +134,8 @@
     }
   }
 
-  function triggerDefense(reason) {
-    if (triggered) {
+  function triggerDefense(reason, forceShow) {
+    if (triggered && !forceShow) {
       playBabyLaugh();
       return;
     }
@@ -150,19 +151,24 @@
   // 1. 自动化爬虫检测（Selenium / Puppeteer / Playwright / Headless）
   if (isAutomationBot()) {
     window.addEventListener("DOMContentLoaded", function () {
-      triggerDefense("检测到自动化爬虫环境");
+      triggerDefense("检测到自动化爬虫环境", false);
     });
   }
 
-  // 2. 快捷键扒源码 / 打开控制台检测（F12 / Ctrl+Shift+I / Ctrl+U）
+  // 2. 快捷键检测：每按一次 Ctrl+F12 都强制重新触发；F12 / Ctrl+Shift+I / Ctrl+U 同样触发
   document.addEventListener("keydown", function (e) {
     var key = (e.key || "").toUpperCase();
+    if (e.ctrlKey && key === "F12") {
+      e.preventDefault();
+      triggerDefense("触发了 Ctrl+F12 彩蛋", true);
+      return;
+    }
     var isDevtoolsKey =
       key === "F12" ||
       (e.ctrlKey && e.shiftKey && (key === "I" || key === "J" || key === "C")) ||
       (e.ctrlKey && key === "U");
     if (isDevtoolsKey) {
-      triggerDefense("正在试图扒源码");
+      triggerDefense("正在试图扒源码", false);
     }
   });
 
