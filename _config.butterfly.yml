@@ -1068,6 +1068,7 @@ inject:
     - <script defer src="/js/title.js"></script> # 恶搞标题
     - <script defer data-pjax src="/js/announcement.js"></script> # 公告栏线路测速与欢迎信息
     - <script defer data-pjax src="/js/apple-calendar.js"></script> # 苹果风日历与春节倒计时卡片
+    - <script defer src="/js/anti-crawler.js"></script> # 趣味反爬虫（奶娃捧腹大笑彩蛋）
     - <script>if("serviceWorker"in navigator&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1"){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script> # 轻量 Service Worker 静态缓存与容灾
     # - <canvas id="snow"></canvas> # 雪花画布
     # - <script async src="/js/snow.js"></script> # 雪花特效
