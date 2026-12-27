@@ -1,7 +1,24 @@
+# 允许主流搜索引擎正常收录
 User-agent: *
 Allow: /
 Disallow: /js/
 Disallow: /css/
 Disallow: /lib/
+
+# 屏蔽常见恶意抓取与 AI 批量爬虫
+User-agent: Bytespider
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
 
 Sitemap: https://ethereal.ac.cn/sitemap.xml
