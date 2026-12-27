@@ -1,5 +1,6 @@
 (function () {
   var AUDIO_SRC = "/audio/baby-laugh.mp3?v=1";
+  var GIF_SRC = "/img/baby-laugh.gif";
   var triggered = false;
   var pendingPlay = false;
   var audioEl = null;
@@ -103,10 +104,13 @@
     ].join(";");
 
     box.innerHTML =
-      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
       '<strong style="color:#3d8bd4;font-size:14px;">👶 抓到一只小爬虫！</strong>' +
       '<button type="button" id="anti-crawler-close" style="border:none;background:transparent;color:inherit;opacity:.6;cursor:pointer;font-size:16px;line-height:1;">×</button>' +
       "</div>" +
+      '<img src="' +
+      GIF_SRC +
+      '" alt="捧腹大笑" onerror="this.style.display=\'none\'" style="display:block;width:100%;max-height:160px;object-fit:cover;border-radius:10px;margin-bottom:8px;" />' +
       '<div style="opacity:.88;margin-bottom:10px;">哈哈哈捧腹大笑～（触发原因：' +
       reason +
       "）<br>本站内容欢迎正常阅读，谢绝恶意爬取哦 😂</div>" +
