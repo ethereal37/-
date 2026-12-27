@@ -1,5 +1,6 @@
 ---
 title: Hello World
+date: 2024-12-26 00:00:00
 copyright_info: 此文章版权归Ethereal所有，如有转载，请注明来自原作者
 top_img: transparent
 ---
