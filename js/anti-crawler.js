@@ -1,9 +1,57 @@
 (function () {
   var AUDIO_SRC = "/audio/baby-laugh.mp3?v=1";
   var GIF_SRC = "/img/baby-laugh.gif";
+  var CONSOLE_IMG_DATA =
+    "data:image/webp;base64,UklGRnoFAABXRUJQVlA4IG4FAAAwJACdASqMAIwAPpFCm0olo6MrplILsXASCUESBMIs6P7G5Lr/ZcdtfPcQgWcaaCaOs1MfuMfIjMmV9snIf5EvGvAPcRAR3uWzryvtTyWxrR49XkWG8w+sOpd6SODIe8JZ8GBDkvVpJM4gglvB965ZFJjHQMcNHt3RooEyF0d8P/uZqQq+9opgzFQk3yMt8Aptbd0C1dspMFd7NKEi8o58i/uVAcE3fGZmh//lV8SPNcxzK+F9vHcr8ubRHssFAQQvgEN04LKOf/rD3KxyhESAHr0qHH2L/4cEx3rfPfdFlyDEncY5klDQsNzVH93LEe2CvbvcYNcBoPDPxbQHcBEBIFf6fYVFBo1Rnovi/AtQp8fQaQ7Hw8b2JkyAF4N2/QrhQaHqelSt2lfAAP791NGgh6OUlzkdsirBnGWR/n+mXp+n713nomhf9B2xIElDA238ROa+S0tbSsEOARbcjvvhjBAutFYKnexc3ZabTyK42oGeN6VP7XuvtGo1AJ4wcw77nXlKDH0YrPx2DoovNdM3EXla1XuNPbUBD38gHadrN0aliGuzCjwFOoNoolSjvNq8Y47DLTJi7AI325JWSXMLn/v4NaUdK/9P3GeZ3RDbtKNAz7z7QebBSNFHesoBB/otDcUkSLEF4XzUPbzX62kbSwunYF0YmhKiNEfHAcvV0lNbP+zt5cPhfP12ZnrcDMdDTMnGy7RnaR8XAKt6GNg3fC3mvwcKGnC1P40/s7t60HYHMqfgIqX0GwjQ/UhVgCXvy6K67dn7VJAvRYSXGRcmbdneXhRLcSAPy7DhDGiPQZvlVKxKS89tchgJluJjjKOuwmmZOvtBzZlRzs2rNSZv1XiE5/LfgY6QTAt+VP+cTRZfnfpp16G6CH1zy6FNvZrbY4XJQg1MeAWZKFBd5n/KRSvd63Z3mCSzuPqgC+AcJSVki6T2dnm/wSkWxNlch8y5YH8+E9x9csZYSxyfF9AXmUGUtRfygcRE4rnUniVGl/WGYXn7kBQMb88CxpPgh91DR3U/3CyvmoEBxD6fKWnq9sEKxg0gx6TgETgf+//iPHIfZJXtfhiTb5ZXv2hrNCfCAIXXpO+w1mqLe3IBgYG2FSM79L66zRb1CbC6GZxnjjbO6P0qqMk9/ZG630FXeMy5cxDNAK/5vX7MwWt5+m5xS/pl5CvJIDyKGcZjj12xPl4+WM9v7LVx3w2rSfFUj7+eBXZ941aFGPglQl86jwsaeDH+6lRqLe9z0VySBJvzqmxLUVfeaoJBOAN/MeLvMfq8Pm2ei1vvonzuFuiW+qpcDX1upaFeBR6nnTvf3ev6umUGxEibl13J4PdOKGpweCR8SQSJXtkRYQQV+1AnQop7VXFtczTLafk2ss49o7TBJPajO9VyEEXq/cSF/sKXxc/MKIwty8MJCL+aXA3KFy2lHmzjoayJ3aC0WomjWlJ42q9yEhRLqM7xWmm9br+2jwlOncupTR3JPD2irnQPYurhOmt70gO3ha57WYA409zETz/+D7dOxyiA0rq9+GbWZBKe8XmZti+42iZutacpgpJ5Lhqq9ce+Z05wmJgjPAn3HWBqnw7qqaiWH+m3J0Yg7rrMtgX+wmsG4UoYAkhnW+q8KMXksFSSepSw8Ki12VkhKwtk+fVfbCx2PMlrUHAEmqIIrVj0XUdMi5cYVAD2S5pHVA/Tpucdra0omIVeQC/9ofRMn1Xjv1ZeKMN13Q7nWosEKFedixZOSQ4RhOQsNpbQGLY6UlEbpP4p652kzdhTATMnhnYFv86Rv0kYztL603PkW9SrsCYoC4OQB29dm80qU4KbI7j5vaXwV6sXOz0azVEuRWegwzcHAZDh69AA";
   var triggered = false;
+  var consolePrinted = false;
   var pendingPlay = false;
   var audioEl = null;
+
+  function printConsoleBanner() {
+    if (consolePrinted) return;
+    consolePrinted = true;
+    var days = Math.max(1, Math.floor((Date.now() - new Date("2024-12-26T00:00:00+08:00").getTime()) / 86400000));
+    console.log(
+      "%c欢迎来到 Ethereal の小站！%c 斗罢艰难再出发！ ✨",
+      "color:#3d8bd4;font-size:15px;font-weight:700;",
+      "color:#5ea6e5;font-size:13px;"
+    );
+    console.log(
+      "%c小站已经稳定运行 " + days + " 天啦！",
+      "color:#5ea6e5;font-size:12px;"
+    );
+    console.log(
+      "%cETH-001%c 发现你了！正在视奸本站源码的大聪明 👀",
+      "color:#fff;background:#3d8bd4;padding:2px 6px;border-radius:4px;font-weight:700;",
+      "color:#1d1d1f;font-size:13px;font-weight:600;"
+    );
+    console.log("Photo captured:");
+    console.log(
+      "%c ",
+      "padding:68px 72px;font-size:1px;line-height:136px;border-radius:12px;background:url('" +
+        CONSOLE_IMG_DATA +
+        "') no-repeat center/contain;"
+    );
+    console.log(
+      "%cWELCOME%c 欢迎光临，大聪明",
+      "color:#fff;background:#10b981;padding:2px 6px;border-radius:4px;font-weight:700;",
+      "color:#3d8bd4;font-size:12.5px;font-weight:600;"
+    );
+    console.warn(
+      "%c⚡ Powered by Ethereal%c 你正在访问 Ethereal の小站",
+      "color:#fff;background:#f59e0b;padding:2px 6px;border-radius:4px;font-weight:700;",
+      "color:#6b7280;font-size:12px;"
+    );
+    console.log(
+      "%cW23-12%c 系统监测到你已打开控制台 — 发现你了！",
+      "color:#fff;background:#5ea6e5;padding:2px 6px;border-radius:4px;font-weight:700;",
+      "color:#3d8bd4;font-size:12.5px;font-weight:600;"
+    );
+  }
+
+  // 页面加载时输出到 Console，打开开发者模式即可直接看到奶娃图片 +「发现你了」
+  printConsoleBanner();
 
   function isAutomationBot() {
     try {
