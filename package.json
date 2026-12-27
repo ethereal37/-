@@ -6,17 +6,16 @@
     "build": "hexo generate",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
-    "server": "hexo server"
+    "server": "hexo server",
+    "img:webp": "node tools/to-webp.js"
   },
   "hexo": {
     "version": "7.3.0"
   },
   "dependencies": {
-    "gitalk": "^1.8.0",
     "hexo": "^7.3.0",
     "hexo-bilibili-bangumi": "^1.10.7",
     "hexo-blog-encrypt": "^3.1.9",
-    "hexo-butterfly-clock-anzhiyu": "^1.1.8",
     "hexo-butterfly-envelope": "^1.0.15",
     "hexo-butterfly-footer-beautify": "latest",
     "hexo-cli": "^4.3.2",

@@ -657,7 +657,7 @@ artalk:
 chat:
   # Choose: chatra/tidio/crisp
   # Leave it empty if you don't need chat
-  use: chatra
+  use:
   # Chat Button [recommend]
   # It will create a button in the bottom right corner of website, and hide the origin button
   rightside_button: true
@@ -1093,10 +1093,10 @@ CDN:
 envelope_comment:
   enable: true #控制开关
   custom_pic:      
-    cover: https://npm.elemecdn.com/hexo-butterfly-envelope/lib/violet.jpg #信笺头部图片
-    line: https://npm.elemecdn.com/hexo-butterfly-envelope/lib/line.png #信笺底部图片
-    beforeimg: https://npm.elemecdn.com/hexo-butterfly-envelope/lib/before.png # 信封前半部分
-    afterimg: https://npm.elemecdn.com/hexo-butterfly-envelope/lib/after.png # 信封后半部分
+    cover: /img/envelope/violet.webp #信笺头部图片
+    line: /img/envelope/line.webp #信笺底部图片
+    beforeimg: /img/envelope/before.webp # 信封前半部分
+    afterimg: /img/envelope/after.webp # 信封后半部分
   message: #信笺正文，多行文本，写法如下
     - 有什么想问的？
     - 有什么想说的？
