@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Ethereal</title>
+  <subtitle>斗罢艰难再出发！</subtitle>
+  <link href="https://ethereal.ac.cn/atom.xml" rel="self"/>
+  <link href="https://ethereal.ac.cn/"/>
+  <updated>2026-12-26T15:09:21.726Z</updated>
+  <id>https://ethereal.ac.cn/</id>
+  <author><name>Ethereal</name></author>
+  <entry>
+    <title>高等数学笔记：不定积分第一类换元法（凑微分法）</title>
+    <link href="https://ethereal.ac.cn/2026/12/26/integral-first-substitution/"/>
+    <id>https://ethereal.ac.cn/2026/12/26/integral-first-substitution/</id>
+    <published>2026-12-26T15:08:00.000Z</published>
+    <updated>2026-12-26T15:09:21.726Z</updated>
+    <summary type="text">系统梳理高等数学不定积分第一类换元法（凑微分法）的核心思想、12 个高频凑微分公式、5 大经典例题与易错点总结。</summary>
+  </entry>
+  <entry>
+    <title>论ai发展有多快</title>
+    <link href="https://ethereal.ac.cn/2026/12/24/2026-12-24-new-post/"/>
+    <id>https://ethereal.ac.cn/2026/12/24/2026-12-24-new-post/</id>
+    <published>2026-12-24T15:57:55.000Z</published>
+    <updated>2026-12-25T04:58:05.590Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>Twikoo 升级 2.0 并接入 Cloudflare Turnstile 人机验证防垃圾评论</title>
+    <link href="https://ethereal.ac.cn/2026/12/24/twikoo-turnstile/"/>
+    <id>https://ethereal.ac.cn/2026/12/24/twikoo-turnstile/</id>
+    <published>2026-12-24T15:41:46.000Z</published>
+    <updated>2026-12-25T04:58:05.614Z</updated>
+    <summary type="text">记录 Hexo Butterfly 博客把 Twikoo 评论系统升级到 2.0.20，并接入 Cloudflare Turnstile 人机验证拦截垃圾广告和英文机器人评论的完整过程。</summary>
+  </entry>
+  <entry>
+    <title>用PicGo+七牛云搭建个人图床</title>
+    <link href="https://ethereal.ac.cn/2025/03/"/>
+    <id>https://ethereal.ac.cn/2025/03/</id>
+    <published>2026-03-05T06:06:22.000Z</published>
+    <updated>2026-12-25T04:58:05.592Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>近况</title>
+    <link href="https://ethereal.ac.cn/2025/09/29/"/>
+    <id>https://ethereal.ac.cn/2025/09/29/</id>
+    <published>2025-09-29T06:06:22.000Z</published>
+    <updated>2026-12-25T04:58:05.588Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>开始</title>
+    <link href="https://ethereal.ac.cn/2025/09/07/"/>
+    <id>https://ethereal.ac.cn/2025/09/07/</id>
+    <published>2025-09-07T06:06:22.000Z</published>
+    <updated>2026-12-25T04:58:05.589Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>用MySQL随机生成6位验证码?</title>
+    <link href="https://ethereal.ac.cn/2025/06/03/Mysql%E9%A2%98%E7%9B%AE/"/>
+    <id>https://ethereal.ac.cn/2025/06/03/Mysql%E9%A2%98%E7%9B%AE/</id>
+    <published>2025-06-03T13:51:00.000Z</published>
+    <updated>2026-12-25T05:03:21.915Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>用AI生成图像</title>
+    <link href="https://ethereal.ac.cn/2025/05/07/"/>
+    <id>https://ethereal.ac.cn/2025/05/07/</id>
+    <published>2025-05-07T14:16:22.000Z</published>
+    <updated>2026-12-25T04:58:05.599Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>酷态科CP13 10000mAh 30W快充充电宝使用感想</title>
+    <link href="https://ethereal.ac.cn/2025/04/29/"/>
+    <id>https://ethereal.ac.cn/2025/04/29/</id>
+    <published>2025-04-29T09:03:22.000Z</published>
+    <updated>2026-12-25T04:58:05.618Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>数据类型</title>
+    <link href="https://ethereal.ac.cn/2025/04/13/"/>
+    <id>https://ethereal.ac.cn/2025/04/13/</id>
+    <published>2025-04-13T13:44:00.000Z</published>
+    <updated>2026-12-25T04:58:05.625Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>一切安好</title>
+    <link href="https://ethereal.ac.cn/2025/03/22/%E7%A5%9D%E5%A5%BD/"/>
+    <id>https://ethereal.ac.cn/2025/03/22/%E7%A5%9D%E5%A5%BD/</id>
+    <published>2025-03-22T14:39:00.000Z</published>
+    <updated>2026-12-25T04:58:05.626Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>花店与小猫</title>
+    <link href="https://ethereal.ac.cn/2025/03/18/3.18/"/>
+    <id>https://ethereal.ac.cn/2025/03/18/3.18/</id>
+    <published>2025-03-18T14:39:00.000Z</published>
+    <updated>2026-12-25T04:58:05.591Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>给旧电脑装上Ubuntu系统，并解决网络问题。</title>
+    <link href="https://ethereal.ac.cn/2025/03/07/linux/"/>
+    <id>https://ethereal.ac.cn/2025/03/07/linux/</id>
+    <published>2025-03-07T12:19:30.000Z</published>
+    <updated>2026-12-25T05:03:32.124Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>再好好想想</title>
+    <link href="https://ethereal.ac.cn/2025/02/26/2.26/"/>
+    <id>https://ethereal.ac.cn/2025/02/26/2.26/</id>
+    <published>2025-02-26T06:21:00.000Z</published>
+    <updated>2026-12-25T04:58:05.586Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>2月20号 中雨</title>
+    <link href="https://ethereal.ac.cn/2025/02/20/2.20/"/>
+    <id>https://ethereal.ac.cn/2025/02/20/2.20/</id>
+    <published>2025-02-20T05:26:00.000Z</published>
+    <updated>2026-12-25T04:58:05.584Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>MySQL的一些命令</title>
+    <link href="https://ethereal.ac.cn/2025/02/18/mysql/"/>
+    <id>https://ethereal.ac.cn/2025/02/18/mysql/</id>
+    <published>2025-02-18T14:05:00.000Z</published>
+    <updated>2026-12-25T05:04:04.501Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>markdown语法</title>
+    <link href="https://ethereal.ac.cn/2025/02/17/md%E8%AF%AD%E6%B3%95/"/>
+    <id>https://ethereal.ac.cn/2025/02/17/md%E8%AF%AD%E6%B3%95/</id>
+    <published>2025-02-17T10:23:00.000Z</published>
+    <updated>2026-12-25T04:58:05.604Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>半成品随机图api</title>
+    <link href="https://ethereal.ac.cn/2025/02/15/api/"/>
+    <id>https://ethereal.ac.cn/2025/02/15/api/</id>
+    <published>2025-02-15T12:06:28.000Z</published>
+    <updated>2026-12-25T05:03:27.280Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>个人近况</title>
+    <link href="https://ethereal.ac.cn/2025/02/09/5/"/>
+    <id>https://ethereal.ac.cn/2025/02/09/5/</id>
+    <published>2025-02-09T09:04:00.000Z</published>
+    <updated>2026-12-25T04:58:05.597Z</updated>
+    <summary type="text"></summary>
+  </entry>
+  <entry>
+    <title>笔记本小插曲</title>
+    <link href="https://ethereal.ac.cn/2025/02/02/4/"/>
+    <id>https://ethereal.ac.cn/2025/02/02/4/</id>
+    <published>2025-02-02T14:30:00.000Z</published>
+    <updated>2026-12-25T04:58:05.596Z</updated>
+    <summary type="text"></summary>
+  </entry>
+</feed>

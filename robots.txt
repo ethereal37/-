@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /js/
+Disallow: /css/
+Disallow: /lib/
+
+Sitemap: https://ethereal.ac.cn/sitemap.xml
