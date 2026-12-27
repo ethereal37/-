@@ -21,9 +21,9 @@ type: "about"
       <span class="metric-badge">体积缩减 89%</span>
     </div>
     <div class="about-arch-metric">
-      <span class="metric-label">高可用双线部署</span>
-      <span class="metric-value">Vercel + EdgeOne</span>
-      <span class="metric-badge">实时测速容灾</span>
+      <span class="metric-label">高可用三线部署</span>
+      <span class="metric-value">Vercel + EO + CF</span>
+      <span class="metric-badge">HTTP/3 实时测速</span>
     </div>
     <div class="about-arch-metric">
       <span class="metric-label">评论防刷体系</span>
@@ -60,15 +60,15 @@ type: "about"
       <div class="arch-layer-head">
         <span class="arch-layer-index">L2</span>
         <div class="arch-layer-titles">
-          <h3 class="arch-layer-name">双线部署与分发层</h3>
+          <h3 class="arch-layer-name">三线部署与分发层</h3>
           <span class="arch-layer-sub">Deployment, DNS &amp; CDN</span>
         </div>
         <span class="arch-layer-tag">全球加速</span>
       </div>
       <div class="arch-layer-body">
         <div class="arch-stack-item">
-          <span class="arch-pill is-primary">Vercel + EdgeOne</span>
-          <span class="arch-item-text">主线路 <code>ethereal.ac.cn</code>（Vercel）与备用线路 <code>eo.ethereal.ac.cn</code>（EdgeOne）双线并存</span>
+          <span class="arch-pill is-primary">Vercel + EdgeOne + CF Pages</span>
+          <span class="arch-item-text">主线路 <code>ethereal.ac.cn</code>（Vercel）、亚太线路 <code>eo.ethereal.ac.cn</code>（EdgeOne）与 <code>cf.ethereal.ac.cn</code>（Cloudflare HTTP/3）三线并存</span>
         </div>
         <div class="arch-stack-item">
           <span class="arch-pill is-primary">EdgeOne 图床分发 + SW 缓存</span>
