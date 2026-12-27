@@ -1,5 +1,5 @@
 (function () {
-  var AUDIO_SRC = "/audio/baby-laugh.mp3";
+  var AUDIO_SRC = "/audio/baby-laugh.mp3?v=1";
   var triggered = false;
   var pendingPlay = false;
   var audioEl = null;
@@ -42,24 +42,25 @@
   }
 
   function playBabyLaugh() {
-    if (!audioEl) {
+    if (!audioEl || audioEl.error) {
       audioEl = new Audio(AUDIO_SRC);
       audioEl.preload = "auto";
       audioEl.loop = false;
       audioEl.volume = 0.9;
     }
-    audioEl.currentTime = 0;
+    try {
+      audioEl.currentTime = 0;
+    } catch (e) {}
     var p = audioEl.play();
     if (p && typeof p.then === "function") {
       p.then(function () {
         pendingPlay = false;
       }).catch(function (err) {
-        // 如果是文件不存在（NotSupportedError / 404），走合成音效兜底；如果是浏览器拦截自动播放，等下一次交互再放
-        if (err && (err.name === "NotSupportedError" || err.name === "AbortError")) {
-          playFallbackLaugh();
-        } else {
+        if (err && err.name === "NotAllowedError") {
           pendingPlay = true;
           bindUnlockOnce();
+        } else {
+          playFallbackLaugh();
         }
       });
     }
