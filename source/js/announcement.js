@@ -107,8 +107,7 @@
   function pingHost(el) {
     var host = el.getAttribute("data-ping-host");
     if (!host) return;
-    var url = "//" + host + "/img/posts/logo-4d39ff2e.webp?t=" + Date.now();
-    var start = performance.now();
+    var baseUrl = "//" + host + "/robots.txt";
     var done = false;
 
     var timer = setTimeout(function () {
@@ -116,22 +115,27 @@
       done = true;
       el.textContent = "超时";
       el.className = "anno-ping ping-slow";
-    }, 5000);
+    }, 6000);
 
-    fetch(url, { mode: "no-cors", cache: "no-store" })
+    // 先发一次 0 字节 HEAD 预热（完成 DNS + TCP + TLS 握手），再测复用连接后的真实往返延迟（RTT）
+    fetch(baseUrl + "?t=" + Date.now() + "w", { method: "HEAD", mode: "no-cors", cache: "no-store" })
       .then(function () {
         if (done) return;
-        done = true;
-        clearTimeout(timer);
-        var ms = Math.max(1, Math.round(performance.now() - start));
-        el.textContent = ms + "ms";
-        if (ms < 300) {
-          el.className = "anno-ping ping-fast";
-        } else if (ms < 800) {
-          el.className = "anno-ping ping-mid";
-        } else {
-          el.className = "anno-ping ping-slow";
-        }
+        var start = performance.now();
+        return fetch(baseUrl + "?t=" + Date.now(), { method: "HEAD", mode: "no-cors", cache: "no-store" }).then(function () {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          var ms = Math.max(1, Math.round(performance.now() - start));
+          el.textContent = ms + "ms";
+          if (ms < 180) {
+            el.className = "anno-ping ping-fast";
+          } else if (ms < 450) {
+            el.className = "anno-ping ping-mid";
+          } else {
+            el.className = "anno-ping ping-slow";
+          }
+        });
       })
       .catch(function () {
         if (done) return;
@@ -166,5 +170,8 @@
   } else {
     renderAnnouncementWidgets();
   }
-  document.addEventListener("pjax:complete", renderAnnouncementWidgets);
+  if (!window.__announcementPjaxBound) {
+    window.__announcementPjaxBound = true;
+    document.addEventListener("pjax:complete", renderAnnouncementWidgets);
+  }
 })();
