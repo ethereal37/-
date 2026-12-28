@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ethereal.ac.cn/</loc>
-    <lastmod>2026-12-28T13:47:48.007Z</lastmod>
+    <lastmod>2026-12-28T14:53:23.540Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -259,14 +259,20 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ethereal.ac.cn/bangumis/index.html</loc>
-    <lastmod>2025-01-16T04:19:52.000Z</lastmod>
+    <loc>https://ethereal.ac.cn/about/index.html</loc>
+    <lastmod>2025-01-04T13:47:48.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ethereal.ac.cn/about/index.html</loc>
-    <lastmod>2025-01-04T13:47:48.000Z</lastmod>
+    <loc>https://ethereal.ac.cn/categories/index.html</loc>
+    <lastmod>2024-12-30T12:45:08.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ethereal.ac.cn/bangumis/index.html</loc>
+    <lastmod>2025-01-16T04:19:52.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -283,26 +289,14 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ethereal.ac.cn/categories/index.html</loc>
-    <lastmod>2024-12-30T12:45:08.000Z</lastmod>
+    <loc>https://ethereal.ac.cn/js/cat.js</loc>
+    <lastmod>2026-12-26T12:38:48.360Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ethereal.ac.cn/css/progress_bar.css</loc>
     <lastmod>2026-12-23T07:33:25.261Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ethereal.ac.cn/css/custom.css</loc>
-    <lastmod>2026-12-26T13:44:05.268Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ethereal.ac.cn/link/index.html</loc>
-    <lastmod>2024-12-30T12:33:23.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -319,26 +313,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ethereal.ac.cn/js/cat.js</loc>
-    <lastmod>2026-12-26T12:38:48.360Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ethereal.ac.cn/js/apple-calendar.js</loc>
-    <lastmod>2026-12-26T12:20:41.714Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ethereal.ac.cn/js/cursor.js</loc>
-    <lastmod>2026-12-23T07:42:26.027Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ethereal.ac.cn/js/fps.js</loc>
-    <lastmod>2026-12-25T06:39:04.251Z</lastmod>
+    <loc>https://ethereal.ac.cn/css/custom.css</loc>
+    <lastmod>2026-12-26T13:44:05.268Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -349,14 +325,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ethereal.ac.cn/js/apple-calendar.js</loc>
+    <lastmod>2026-12-26T12:20:41.714Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ethereal.ac.cn/js/lunar.js</loc>
     <lastmod>2024-12-31T15:06:12.803Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ethereal.ac.cn/js/spring-countdown.js</loc>
-    <lastmod>2026-12-25T10:42:20.417Z</lastmod>
+    <loc>https://ethereal.ac.cn/js/fps.js</loc>
+    <lastmod>2026-12-25T06:39:04.251Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ethereal.ac.cn/js/cursor.js</loc>
+    <lastmod>2026-12-23T07:42:26.027Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -373,8 +361,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ethereal.ac.cn/tags/index.html</loc>
-    <lastmod>2018-01-04T16:00:00.000Z</lastmod>
+    <loc>https://ethereal.ac.cn/tuku/index.html</loc>
+    <lastmod>2024-12-30T12:37:20.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -385,8 +373,20 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ethereal.ac.cn/tuku/index.html</loc>
-    <lastmod>2024-12-30T12:37:20.000Z</lastmod>
+    <loc>https://ethereal.ac.cn/link/index.html</loc>
+    <lastmod>2024-12-30T12:33:23.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ethereal.ac.cn/tags/index.html</loc>
+    <lastmod>2018-01-04T16:00:00.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ethereal.ac.cn/js/spring-countdown.js</loc>
+    <lastmod>2026-12-25T10:42:20.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
