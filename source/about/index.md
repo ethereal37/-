@@ -132,6 +132,26 @@ type: "about"
         </div>
       </div>
     </section>
+    <section class="arch-layer-card">
+      <div class="arch-layer-head">
+        <span class="arch-layer-index">L5</span>
+        <div class="arch-layer-titles">
+          <h3 class="arch-layer-name">AI 协作致谢</h3>
+          <span class="arch-layer-sub">AI Co-Creation &amp; Special Thanks</span>
+        </div>
+        <span class="arch-layer-tag">特别鸣谢</span>
+      </div>
+      <div class="arch-layer-body">
+        <div class="arch-stack-item">
+          <span class="arch-pill is-primary">GPT-6</span>
+          <span class="arch-item-text">感谢在博客架构设计、问题排查与前端美化中的强力辅助与灵感支持</span>
+        </div>
+        <div class="arch-stack-item">
+          <span class="arch-pill is-primary">Gemini Neon</span>
+          <span class="arch-item-text">感谢在侧边栏组件开发、全站性能瘦身、三线部署加速与 SEO/SW 优化中的全程协助</span>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
 
